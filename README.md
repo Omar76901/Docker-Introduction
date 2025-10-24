@@ -25,19 +25,25 @@ Il corso è organizzato in livelli progressivi di complessità:
 - Ciclo di vita di un container
 - Docker images vs containers
 
-### [Livello 2: Container con File e Porte](examples/level-2/README.md)
+### [Livello 2: Ubuntu e comando Exec](examples/02_ubuntu-exec/README.md)
+- Creazione di un container Ubuntu
+- Comandi di base di linux
+- Come "entrare" in un container
+- Comandi di base di Docker
+
+### [Livello 3: Container con File e Porte](examples/03_web-server/README.md)
 - Creazione di un server Apache
 - Mapping delle porte
 - Condivisione di file con l'host
 - Dockerfile personalizzato
 
-### [Livello 3: Persistenza dei Dati](examples/level-3/README.md)
+### [Livello 4: Persistenza dei Dati](examples/04_postgres-volume/README.md)
 - Database PostgreSQL con Docker
 - Volumi Docker
 - Persistenza dei dati
 - Backup e restore
 
-### [Livello 4: Progetto Divertente](bonus/minecraft-server/README.md)
+### [Livello extra: Progetto Divertente](bonus/01_minecraft-server/README.md)
 - Server Minecraft con Docker
 - Configurazioni avanzate
 - Gestione della memoria
@@ -53,7 +59,17 @@ Il corso è organizzato in livelli progressivi di complessità:
 
 ##  Struttura del Repository
 
-Docker-Introduction/ ├── slides/ # Materiale teorico ├── examples/ # Esempi pratici per livelli │ ├── level-1/ # Primo container │ ├── level-2/ # Apache server │ └── level-3/ # PostgreSQL ├── bonus/ # Progetti extra │ └── minecraft-server/ └── README.md # Questo file```
+```
+Docker-Introduction/ 
+├── slides/ # Materiale teorico 
+├── examples/ # Esempi pratici per livelli 
+│    ├── 01_hello-docker/ # Primo container 
+│    ├── 02_web-server/ # Apache server 
+│    └── 03_postgres-volume/ # PostgreSQL    
+├── bonus/ # Progetti extra  
+│    └── 01_minecraft-server/ 
+└── README.md # Questo file
+```
 
 ##  Suggerimenti per l'Apprendimento
 

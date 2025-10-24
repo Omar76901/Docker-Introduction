@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Primo Sito Docker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        h1 { color: #fff; text-align: center; }
+        .docker-info {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1> Benvenuto nel Mio Primo Sito Docker!</h1>
+
+    <div class="docker-info">
+        <h3> Info Container</h3>
+        <p><strong>Server:</strong> Apache HTTP Server</p>
+        <p><strong>Container:</strong> docker-apache</p>
+        <p><strong>Porta:</strong> 8080 → 80</p>
+        <p><strong>Timestamp:</strong> <span id="timestamp"></span></p>
+    </div>
+
+    <h3>✅ Hai imparato:</h3>
+    <ul>
+        <li>Mapping delle porte Docker</li>
+        <li>Mount di cartelle locali</li>
+        <li>Esecuzione di servizi web</li>
+        <li>File sharing tra host e container</li>
+    </ul>
+
+    <h3> Prova ora:</h3>
+    <ol>
+        <li>Modifica questo file HTML</li>
+        <li>Ricarica la pagina (F5)</li>
+        <li>Vedi le modifiche dal vivo!</li>
+    </ol>
+</div>
+
+<script>
+    document.getElementById('timestamp').textContent = new Date().toLocaleString();
+
+    // Aggiorna ogni secondo
+    setInterval(() => {
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+    }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Docker Apache</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <h1> About Docker</h1>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a>
+    </nav>
+
+    <h3> Questo è un esempio di:</h3>
+    <ul>
+        <li><strong>Volume Mounting:</strong> I file HTML sono nella tua cartella locale</li>
+        <li><strong>Port Mapping:</strong> Porta 8080 del host → Porta 80 del container</li>
+        <li><strong>Live Editing:</strong> Modifica i file e vedrai i cambiamenti subito</li>
+    </ul>
+
+    <h3> Comando utilizzato:</h3>
+    <code>
+        docker run -d --name apache-server -p 8080:80 -v $(pwd)/html:/usr/local/apache2/htdocs/ httpd:2.4
+    </code>
+</div>
+</body>
+</html>
