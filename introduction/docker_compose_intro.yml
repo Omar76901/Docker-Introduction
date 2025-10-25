@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  intro-docker-site:
+    build:
+      dockerfile: Dockerfile
+    container_name: intro-docker-site
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    driver: bridge

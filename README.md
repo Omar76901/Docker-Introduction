@@ -13,7 +13,7 @@ Benvenuti al corso introduttivo di Docker! Questo corso è strutturato per forni
 
 Il corso è organizzato in livelli progressivi di complessità:
 
-### [Livello 0: Introduzione Teorica](slides/README.md)
+### [Livello 0: Introduzione Teorica](introduction/README.md)
 - Cos'è Docker?
 - Vantaggi e casi d'uso
 - Architettura base
