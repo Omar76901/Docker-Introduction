@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Introduzione Docker 🐳</title>
+    <title>Introduzione Docker 🐳 | Da Zero a Eroe</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
         body { font-family: 'Poppins', sans-serif; }
         .hero-bg {
@@ -13,343 +14,483 @@
             position: relative;
             overflow: hidden;
         }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.docker.com/wp-content/uploads/2022/03/horizontal-logo-monochromatic-white.png') no-repeat center center;
+            background-size: 40%;
+            opacity: 0.05;
+            pointer-events: none;
+        }
         .float-animation {
-            animation: float 3s ease-in-out infinite;
+            animation: float 4s ease-in-out infinite;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-15px); }
         }
         .container-box {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .container-box:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
         .docker-whale {
-            font-size: 80px;
-            animation: wave 2s ease-in-out infinite;
+            font-size: 100px;
+            animation: wave 3s ease-in-out infinite;
             display: inline-block;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
         }
         @keyframes wave {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-10deg); }
-            75% { transform: rotate(10deg); }
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-8deg) scale(1.1); }
+            75% { transform: rotate(8deg) scale(1.1); }
         }
-        .typing {
-            overflow: hidden;
-            border-right: 3px solid;
-            white-space: nowrap;
-            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
-        }
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: white }
+        .terminal-glow {
+            box-shadow: 0 0 30px rgba(13, 183, 237, 0.3);
         }
         .quiz-option {
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
         }
-        .quiz-option:hover {
-            transform: scale(1.05);
+        .quiz-option:hover:not(.selected) {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: translateX(10px);
         }
-        .correct {
+        .quiz-option.selected.correct {
             background-color: #10b981 !important;
+            border-color: #059669;
             color: white !important;
         }
-        .wrong {
+        .quiz-option.selected.wrong {
             background-color: #ef4444 !important;
+            border-color: #dc2626;
             color: white !important;
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: #0db7ed;
+            border-radius: 4px 0 0 4px;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-slate-50 text-gray-800">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-200 py-4 px-8 flex justify-between items-center transition-all duration-300">
+    <div class="flex items-center space-x-2">
+        <span class="text-2xl">🐳</span>
+        <span class="font-extrabold text-blue-800 tracking-tight">DOCKER INTRO</span>
+    </div>
+    <div class="hidden md:flex space-x-8 font-semibold text-gray-600">
+        <a href="#learn" class="hover:text-blue-600 transition">Cos'è</a>
+        <a href="#how-it-works" class="hover:text-blue-600 transition">Come Funziona</a>
+        <a href="#practice" class="hover:text-blue-600 transition">Pratica</a>
+        <a href="#quiz" class="hover:text-blue-600 transition">Quiz</a>
+    </div>
+    <a href="https://github.com/omar-nespoli/Docker-Introduction" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold hover:bg-blue-700 transition">GitHub</a>
+</nav>
 
 <!-- Hero Section -->
-<section class="hero-bg text-white py-24 px-8 text-center">
-    <div class="docker-whale">🐳</div>
-    <h1 class="text-6xl font-extrabold mb-4">Introduzione Docker</h1>
-    <p class="text-xl max-w-3xl mx-auto mb-8 float-animation">
-        Impara a "containerizzare" le tue app come un vero dev!
-        Docker è come una scatola magica 📦 che fa funzionare il tuo codice ovunque!
+<section class="hero-bg text-white pt-40 pb-32 px-8 text-center">
+    <div class="docker-whale mb-6">🐳</div>
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight animate__animated animate__fadeInDown">
+        Docker: Da Zero a Eroe 🚀
+    </h1>
+    <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-12 float-animation font-light opacity-90 leading-relaxed">
+        Smetti di dire "Ma sul mio computer funzionava!". <br class="hidden md:block">
+        Impara a impacchettare le tue app e farle girare ovunque con un click.
     </p>
-    <a href="#learn" class="bg-white text-blue-700 font-bold px-8 py-4 rounded-full shadow-lg hover:bg-blue-50 transition transform hover:scale-110">
-        🚀 Inizia l'Avventura
-    </a>
+    <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
+        <a href="#learn" class="bg-white text-blue-700 font-bold px-10 py-4 rounded-full shadow-xl hover:bg-blue-50 transition transform hover:scale-105 w-full md:w-auto">
+            🏁 Inizia Ora
+        </a>
+        <a href="#how-it-works" class="bg-blue-800/40 border border-white/30 backdrop-blur-md text-white font-bold px-10 py-4 rounded-full hover:bg-white/10 transition w-full md:w-auto">
+            📖 Scopri di più
+        </a>
+    </div>
 </section>
 
 <!-- Intro Section -->
-<section id="learn" class="py-20 px-8 max-w-6xl mx-auto">
-    <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold mb-6">Ma cos'è Docker? 🤔</h2>
-        <p class="text-xl max-w-3xl mx-auto mb-8">
-            Immagina di creare un'app sul tuo computer e poi... BOOM! 💥 Non funziona su quello del tuo amico.
-            <strong>Docker risolve questo problema!</strong>
-        </p>
-    </div>
-
-    <!-- Visual Comparison -->
-    <div class="grid md:grid-cols-2 gap-12 mb-16">
-        <div class="bg-red-50 p-8 rounded-3xl border-4 border-red-200">
-            <h3 class="text-2xl font-bold mb-4 text-red-600">❌ Senza Docker</h3>
-            <ul class="space-y-3 text-lg">
-                <li>😩 "Funziona sul mio PC!"</li>
-                <li>🔧 Installare mille dipendenze</li>
-                <li>⏰ Perdere ore a configurare</li>
-                <li>💔 Versioni diverse = problemi</li>
-            </ul>
+<section id="learn" class="py-24 px-8 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row items-center gap-16 mb-20">
+        <div class="md:w-1/2">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-8 text-slate-900 leading-tight">
+                Cos'è Docker e perché ti serve? 🤔
+            </h2>
+            <p class="text-xl text-gray-600 mb-6 leading-relaxed italic">
+                "Docker è come un pacco regalo per il tuo codice: contiene il regalo, le batterie, il manuale e persino la carta regalo!"
+            </p>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                È una piattaforma che permette di creare, distribuire ed eseguire applicazioni all'interno di <strong>container</strong>. Questi piccoli "pacchetti" isolati rendono il tuo software leggero, sicuro e incredibilmente portabile.
+            </p>
+            <div class="flex items-center p-4 bg-blue-50 rounded-2xl border-l-8 border-blue-500">
+                <span class="text-3xl mr-4">💡</span>
+                <p class="font-medium text-blue-900">Addio ai conflitti tra versioni di Python, Node o librerie di sistema!</p>
+            </div>
         </div>
-        <div class="bg-green-50 p-8 rounded-3xl border-4 border-green-200">
-            <h3 class="text-2xl font-bold mb-4 text-green-600">✅ Con Docker</h3>
-            <ul class="space-y-3 text-lg">
-                <li>😎 Funziona sempre, ovunque!</li>
-                <li>📦 Tutto in un container</li>
-                <li>⚡ Setup in secondi</li>
-                <li>🎯 Stesso ambiente per tutti</li>
-            </ul>
+        <div class="md:w-1/2 grid grid-cols-1 gap-6">
+            <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl relative step-card">
+                <h3 class="text-2xl font-bold mb-4 text-red-500 flex items-center">
+                    <span class="mr-2">😩</span> Senza Docker
+                </h3>
+                <p class="text-gray-500 mb-4 italic">"Ieri funzionava, oggi no... cosa è cambiato?"</p>
+                <ul class="space-y-3 font-medium">
+                    <li class="flex items-center text-gray-600"><span class="text-red-400 mr-2">✕</span> Installazioni manuali infinite</li>
+                    <li class="flex items-center text-gray-600"><span class="text-red-400 mr-2">✕</span> Dipendenze mancanti sul server</li>
+                    <li class="flex items-center text-gray-600"><span class="text-red-400 mr-2">✕</span> Conflitti tra diverse app</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl relative step-card">
+                <h3 class="text-2xl font-bold mb-4 text-green-600 flex items-center">
+                    <span class="mr-2">😎</span> Con Docker
+                </h3>
+                <p class="text-gray-500 mb-4 italic">"Basta un comando ed è tutto pronto."</p>
+                <ul class="space-y-3 font-medium">
+                    <li class="flex items-center text-gray-600"><span class="text-green-500 mr-2">✓</span> Ambiente identico per tutti</li>
+                    <li class="flex items-center text-gray-600"><span class="text-green-500 mr-2">✓</span> Deploy istantaneo in produzione</li>
+                    <li class="flex items-center text-gray-600"><span class="text-green-500 mr-2">✓</span> Scalabilità semplificata</li>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- How It Works -->
-<section class="bg-gradient-to-r from-blue-500 to-purple-600 py-20 px-8 text-white">
+<section id="how-it-works" class="bg-slate-900 py-24 px-8 text-white">
     <div class="max-w-6xl mx-auto">
-        <h2 class="text-4xl font-bold mb-12 text-center">Come funziona? ⚙️</h2>
-        <div class="grid md:grid-cols-4 gap-6">
-            <div class="container-box bg-white/10 backdrop-blur-lg p-8 rounded-3xl text-center">
-                <div class="text-6xl mb-4">💻</div>
-                <h3 class="font-bold text-2xl mb-3">1. Scrivi il codice</h3>
-                <p>La tua app in Python, Node, Java o quello che vuoi!</p>
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Il Ciclo di Vita Docker ⚙️</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto font-light">
+                Quattro semplici passaggi per dominare i container.
+            </p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="container-box bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-3xl text-center">
+                <div class="text-6xl mb-6 filter drop-shadow-md">💻</div>
+                <h3 class="font-bold text-2xl mb-4 text-blue-400">1. Code</h3>
+                <p class="text-gray-400 leading-relaxed font-light">Scrivi la tua fantastica applicazione nel linguaggio che preferisci.</p>
             </div>
-            <div class="container-box bg-white/10 backdrop-blur-lg p-8 rounded-3xl text-center">
-                <div class="text-6xl mb-4">📝</div>
-                <h3 class="font-bold text-2xl mb-3">2. Crea Dockerfile</h3>
-                <p>La "ricetta" per costruire il container</p>
+            <div class="container-box bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-3xl text-center">
+                <div class="text-6xl mb-6 filter drop-shadow-md">📝</div>
+                <h3 class="font-bold text-2xl mb-4 text-yellow-400">2. Define</h3>
+                <p class="text-gray-400 leading-relaxed font-light">Crea un Dockerfile con le istruzioni per "impacchettare" l'app.</p>
             </div>
-            <div class="container-box bg-white/10 backdrop-blur-lg p-8 rounded-3xl text-center">
-                <div class="text-6xl mb-4">🏗️</div>
-                <h3 class="font-bold text-2xl mb-3">3. Build Image</h3>
-                <p>Docker crea l'immagine del tuo container</p>
+            <div class="container-box bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-3xl text-center">
+                <div class="text-6xl mb-6 filter drop-shadow-md">🏗️</div>
+                <h3 class="font-bold text-2xl mb-4 text-green-400">3. Build</h3>
+                <p class="text-gray-400 leading-relaxed font-light">Genera un'Immagine: un'istantanea pronta all'uso del tuo software.</p>
             </div>
-            <div class="container-box bg-white/10 backdrop-blur-lg p-8 rounded-3xl text-center">
-                <div class="text-6xl mb-4">🚢</div>
-                <h3 class="font-bold text-2xl mb-3">4. Run & Deploy</h3>
-                <p>Esegui ovunque: PC, server, cloud!</p>
+            <div class="container-box bg-white/5 border border-white/10 backdrop-blur-sm p-8 rounded-3xl text-center">
+                <div class="text-6xl mb-6 filter drop-shadow-md">🚢</div>
+                <h3 class="font-bold text-2xl mb-4 text-pink-400">4. Run</h3>
+                <p class="text-gray-400 leading-relaxed font-light">Lancia il Container! La tua app è ora isolata e pronta per il mondo.</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Interactive Example -->
-<section class="py-20 px-8 bg-gray-50">
+<section id="practice" class="py-24 px-8 bg-gray-50 overflow-hidden">
     <div class="max-w-5xl mx-auto">
-        <h2 class="text-4xl font-bold mb-8 text-center">Prova in Pratica! 🛠️</h2>
-        <p class="text-xl text-center mb-12">Ecco un Dockerfile per un sito web:</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-8 text-center text-slate-900">Prova in Pratica! 🛠️</h2>
+        <p class="text-xl text-center mb-16 text-gray-600 font-light">Analizziamo la ricetta magica di un sito web statico.</p>
 
-        <div class="bg-gray-900 rounded-2xl p-8 shadow-2xl mb-8">
-            <div class="flex items-center mb-4">
-                <span class="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
-                <span class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                <span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-                <span class="ml-4 text-gray-400">Dockerfile</span>
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <!-- Dockerfile Section -->
+            <div class="bg-gray-900 rounded-3xl shadow-2xl terminal-glow overflow-hidden flex flex-col">
+                <div class="bg-gray-800 px-6 py-3 flex items-center">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="ml-4 text-xs font-mono text-gray-400 tracking-widest uppercase">Dockerfile</span>
+                </div>
+                <div class="p-8 font-mono text-base md:text-lg flex-grow">
+                    <pre class="text-green-400 leading-relaxed"><code><span class="text-gray-500 italic"># 1. Base Image</span>
+<span class="text-blue-400 font-bold uppercase">FROM</span> nginx:alpine
+
+<span class="text-gray-500 italic"># 2. Copia i tuoi file</span>
+<span class="text-blue-400 font-bold uppercase">COPY</span> ./site /usr/share/nginx/html
+
+<span class="text-gray-500 italic"># 3. Porta da esporre</span>
+<span class="text-blue-400 font-bold uppercase">EXPOSE</span> 80</code></pre>
+                </div>
             </div>
-            <pre class="text-green-400 text-lg"><code><span class="text-blue-400"># Usa Nginx come base</span>
-<span class="text-yellow-400">FROM</span> nginx:alpine
 
-<span class="text-blue-400"># Copia il tuo sito</span>
-<span class="text-yellow-400">COPY</span> ./site /usr/share/nginx/html
-
-<span class="text-blue-400"># Esponi la porta 80</span>
-<span class="text-yellow-400">EXPOSE</span> 80</code></pre>
-        </div>
-
-        <div class="bg-purple-900 rounded-2xl p-8 shadow-2xl mb-8">
-            <div class="flex items-center mb-4">
-                <span class="w-3 h-3 bg-red-500 rounded-full mr-2"></span>
-                <span class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>
-                <span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
-                <span class="ml-4 text-gray-400">Terminal</span>
+            <!-- Terminal Section -->
+            <div class="bg-slate-950 rounded-3xl shadow-2xl terminal-glow overflow-hidden flex flex-col">
+                <div class="bg-gray-800 px-6 py-3 flex items-center border-b border-gray-700">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-gray-600 rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-600 rounded-full"></div>
+                        <div class="w-3 h-3 bg-gray-600 rounded-full"></div>
+                    </div>
+                    <span class="ml-4 text-xs font-mono text-gray-400 tracking-widest uppercase">Bash Terminal</span>
+                </div>
+                <div class="p-8 font-mono text-base md:text-lg flex-grow overflow-auto h-64 md:h-auto">
+                    <p class="mb-4 flex"><span class="text-purple-400 mr-2">➜</span> <span class="text-cyan-300">docker build -t mio-sito .</span></p>
+                    <p class="mb-6 flex"><span class="text-purple-400 mr-2">➜</span> <span class="text-cyan-300">docker run -d -p 8080:80 mio-sito</span></p>
+                    <div id="magicOutput" class="hidden animate__animated animate__fadeIn">
+                        <p class="text-green-400 mb-2">✨ Build completed in 2.4s</p>
+                        <p class="text-green-400 mb-2">🚀 Container: d4f8e... started</p>
+                        <p class="text-blue-400 border-t border-blue-900/30 pt-4 mt-4">
+                            Container status: <span class="animate-pulse bg-green-500/20 px-2 py-1 rounded text-xs">RUNNING</span>
+                        </p>
+                    </div>
+                </div>
             </div>
-            <pre class="text-cyan-400 text-lg"><code><span class="text-gray-400">$</span> docker build -t mio-sito .
-<span class="text-gray-400">$</span> docker run -d -p 8080:80 mio-sito
-
-<span class="text-green-400">✨ Il tuo sito è live su localhost:8080!</span></code></pre>
         </div>
 
         <div class="text-center">
-            <button id="showMagic" class="bg-gradient-to-r from-pink-500 to-yellow-500 text-white font-bold px-10 py-4 rounded-full shadow-lg hover:shadow-2xl transition transform hover:scale-110">
-                ✨ Mostra la Magia Docker!
+            <button id="showMagic" class="group relative inline-flex items-center justify-center px-10 py-4 font-bold text-white transition-all duration-200 bg-blue-600 font-pj rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 shadow-xl hover:bg-blue-700 hover:scale-105 active:scale-95">
+                ⚡ Simula Esecuzione Docker
             </button>
-        </div>
-
-        <div id="magicOutput" class="hidden mt-8 bg-black rounded-2xl p-8 text-green-400 text-lg animate__animated animate__fadeIn">
-                <pre>[+] Building 5.3s (7/7) FINISHED
- => [internal] load build definition from Dockerfile
- => => transferring dockerfile: 100B
- => [1/3] FROM nginx:alpine
- => [2/3] COPY ./site /usr/share/nginx/html
- => [3/3] EXPOSE 80
- => exporting to image
- => => writing image sha256:abc123...
-
-<span class="text-yellow-400">✅ Successfully built mio-sito</span>
-<span class="text-blue-400">🚀 Container started on port 8080</span>
-<span class="text-green-400">🎉 Your website is LIVE!</span></pre>
         </div>
     </div>
 </section>
 
 <!-- Quiz Section -->
-<section class="py-20 px-8 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
-    <div class="max-w-4xl mx-auto text-white">
-        <h2 class="text-4xl font-bold mb-12 text-center">🎮 Quiz Time!</h2>
+<section id="quiz" class="py-24 px-8 bg-gradient-to-br from-blue-600 via-indigo-700 to-purple-800 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full -ml-32 -mb-32 blur-3xl"></div>
+    
+    <div class="max-w-4xl mx-auto text-white relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Mettiti alla Prova! 🎮</h2>
+            <p class="text-blue-100 text-xl font-light">Vediamo se hai già lo spirito da Docker Master.</p>
+        </div>
 
-        <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-8 mb-6">
-            <h3 class="text-2xl font-bold mb-6">Cosa contiene un Docker Container?</h3>
-            <div class="space-y-4">
-                <div class="quiz-option bg-white/30 p-4 rounded-xl" data-correct="false">
-                    A) Solo il codice della tua app
+        <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden">
+            <div id="quiz-container">
+                <div class="flex justify-between items-center mb-10">
+                    <span id="quiz-progress" class="text-sm font-bold uppercase tracking-widest text-blue-200">Domanda 1 di 3</span>
+                    <div class="flex space-x-1">
+                        <div class="w-8 h-2 rounded-full bg-blue-400"></div>
+                        <div class="w-8 h-2 rounded-full bg-white/20"></div>
+                        <div class="w-8 h-2 rounded-full bg-white/20"></div>
+                    </div>
                 </div>
-                <div class="quiz-option bg-white/30 p-4 rounded-xl" data-correct="true">
-                    B) App + dipendenze + configurazione + ambiente
+                
+                <h3 id="quiz-question" class="text-2xl md:text-3xl font-bold mb-10 leading-tight">Cosa contiene esattamente un Docker Container?</h3>
+                
+                <div id="quiz-options" class="space-y-4 mb-10">
+                    <div class="quiz-option bg-white/10 p-5 rounded-2xl flex items-center" data-correct="false">
+                        <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4 font-bold">A</span>
+                        <span class="text-lg">Solo il codice sorgente della tua applicazione</span>
+                    </div>
+                    <div class="quiz-option bg-white/10 p-5 rounded-2xl flex items-center" data-correct="true">
+                        <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4 font-bold">B</span>
+                        <span class="text-lg">Codice, dipendenze, librerie e file di configurazione</span>
+                    </div>
+                    <div class="quiz-option bg-white/10 p-5 rounded-2xl flex items-center" data-correct="false">
+                        <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4 font-bold">C</span>
+                        <span class="text-lg">Una copia compressa del sistema operativo Windows</span>
+                    </div>
                 </div>
-                <div class="quiz-option bg-white/30 p-4 rounded-xl" data-correct="false">
-                    C) Solo un file ZIP del progetto
-                </div>
-                <div class="quiz-option bg-white/30 p-4 rounded-xl" data-correct="false">
-                    D) Una macchina virtuale completa
-                </div>
+                
+                <div id="quizResult" class="hidden p-6 rounded-2xl text-center font-bold text-xl mb-6"></div>
+                
+                <button id="nextQuestion" class="hidden w-full bg-white text-blue-800 font-extrabold py-4 rounded-2xl hover:bg-blue-50 transition transform active:scale-95 shadow-lg">
+                    Prossima Domanda ➔
+                </button>
             </div>
-            <div id="quizResult" class="hidden mt-6 p-4 rounded-xl text-center font-bold text-xl"></div>
+            
+            <!-- Result Summary (Hidden) -->
+            <div id="quiz-final" class="hidden text-center py-10">
+                <div class="text-7xl mb-6">🏆</div>
+                <h3 class="text-4xl font-extrabold mb-4 text-white">Ottimo lavoro!</h3>
+                <p class="text-xl text-blue-100 mb-8 font-light">Hai completato il quiz introduttivo con successo.</p>
+                <button onclick="location.reload()" class="bg-blue-500 text-white font-bold px-10 py-4 rounded-full hover:bg-blue-400 transition">Riprova il Quiz</button>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Real World Examples -->
-<section class="py-20 px-8 bg-white">
+<section class="py-24 px-8 bg-white relative">
     <div class="max-w-6xl mx-auto">
-        <h2 class="text-4xl font-bold mb-12 text-center">🌍 Dove si usa Docker?</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-blue-50 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition">
-                <div class="text-5xl mb-4">🎮</div>
-                <h3 class="text-2xl font-bold mb-3">Gaming</h3>
-                <p class="text-lg">I server di giochi online come Minecraft usano Docker per creare istanze multiple!</p>
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 tracking-tight text-center">Docker nel Mondo Reale 🌍</h2>
+            <div class="w-24 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 hover:border-blue-200 transition-all duration-300">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-4xl mb-8">🎮</div>
+                <h3 class="text-2xl font-bold mb-4 text-slate-900">Gaming</h3>
+                <p class="text-gray-600 leading-relaxed font-light">I giganti del gaming lanciano migliaia di container per gestire stanze di gioco isolate per ogni match. Minecraft e Roblox ne sono maestri!</p>
             </div>
-            <div class="bg-green-50 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition">
-                <div class="text-5xl mb-4">📱</div>
-                <h3 class="text-2xl font-bold mb-3">App & Social</h3>
-                <p class="text-lg">Instagram, Spotify e Netflix usano container per scalare a milioni di utenti!</p>
+            <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 hover:border-green-200 transition-all duration-300">
+                <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-4xl mb-8">🎬</div>
+                <h3 class="text-2xl font-bold mb-4 text-slate-900">Entertainment</h3>
+                <p class="text-gray-600 leading-relaxed font-light">Netflix usa i container per ogni microservizio (pagamenti, raccomandazioni, player), garantendo che la visione non si fermi mai.</p>
             </div>
-            <div class="bg-purple-50 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition">
-                <div class="text-5xl mb-4">🤖</div>
-                <h3 class="text-2xl font-bold mb-3">AI & Machine Learning</h3>
-                <p class="text-lg">Modelli AI vengono distribuiti in container per funzionare ovunque!</p>
+            <div class="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 hover:border-purple-200 transition-all duration-300">
+                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-4xl mb-8">🚀</div>
+                <h3 class="text-2xl font-bold mb-4 text-slate-900">Innovazione AI</h3>
+                <p class="text-gray-600 leading-relaxed font-light">I modelli di Intelligenza Artificiale vengono addestrati e distribuiti in container per avere accesso a risorse GPU specifiche in modo isolato.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Tips Section -->
-<section class="py-20 px-8 bg-gradient-to-r from-cyan-500 to-blue-500 text-white">
-    <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold mb-12 text-center">💡 Tips per Iniziare</h2>
-        <div class="space-y-6">
-            <div class="bg-white/20 backdrop-blur-lg p-6 rounded-2xl flex items-start">
-                <span class="text-4xl mr-4">1️⃣</span>
-                <div>
-                    <h3 class="text-xl font-bold mb-2">Installa Docker Desktop</h3>
-                    <p>È gratis e funziona su Windows, Mac e Linux!</p>
-                </div>
-            </div>
-            <div class="bg-white/20 backdrop-blur-lg p-6 rounded-2xl flex items-start">
-                <span class="text-4xl mr-4">2️⃣</span>
-                <div>
-                    <h3 class="text-xl font-bold mb-2">Inizia con esempi semplici</h3>
-                    <p>Prova a "containerizzare" un sito HTML o una app Python base</p>
-                </div>
-            </div>
-            <div class="bg-white/20 backdrop-blur-lg p-6 rounded-2xl flex items-start">
-                <span class="text-4xl mr-4">3️⃣</span>
-                <div>
-                    <h3 class="text-xl font-bold mb-2">Usa Docker Hub</h3>
-                    <p>Ci sono migliaia di immagini già pronte da usare!</p>
-                </div>
-            </div>
-            <div class="bg-white/20 backdrop-blur-lg p-6 rounded-2xl flex items-start">
-                <span class="text-4xl mr-4">4️⃣</span>
-                <div>
-                    <h3 class="text-xl font-bold mb-2">Sperimenta!</h3>
-                    <p>Non aver paura di provare. I container sono isolati e sicuri!</p>
-                </div>
-            </div>
+<!-- Call to Action -->
+<section class="py-24 px-8 bg-slate-950 text-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50"></div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-8 tracking-tighter">Pronto a sporcarti le mani?</h2>
+        <p class="text-xl md:text-2xl text-gray-400 mb-12 font-light leading-relaxed">
+            Non restare a guardare. Il futuro è nei container e la tua avventura è appena iniziata.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
+            <a href="https://docs.docker.com/get-started/" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-12 py-5 rounded-full transition-all shadow-xl hover:shadow-blue-900/40">
+                📘 Leggi la Documentazione
+            </a>
+            <a href="https://hub.docker.com/" target="_blank" class="bg-white/10 border border-white/20 hover:bg-white/20 text-white font-bold px-12 py-5 rounded-full transition-all">
+                🐋 Esplora Docker Hub
+            </a>
         </div>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="bg-gray-900 text-white py-12 text-center">
-    <div class="docker-whale mb-4">🐳</div>
-    <h3 class="text-2xl font-bold mb-2">Pronto a diventare un Docker Hero?</h3>
-    <p class="text-lg mb-6">Inizia oggi e porta le tue app al livello successivo!</p>
-    <div class="flex justify-center space-x-6 mb-6">
-        <a href="https://docs.docker.com/get-started/" target="_blank" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full transition">
-            📚 Documentazione
-        </a>
-        <a href="https://hub.docker.com/" target="_blank" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full transition">
-            🐋 Docker Hub
-        </a>
+<footer class="bg-slate-950 border-t border-white/10 py-20 px-8 text-center text-gray-500">
+    <div class="docker-whale mb-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">🐳</div>
+    <p class="text-lg mb-8 max-w-xl mx-auto">
+        Questo sito è servito da un container <strong>Nginx</strong>. <br>
+        Benvenuto nel mondo della containerizzazione moderna.
+    </p>
+    <div class="flex justify-center space-x-8 mb-12">
+        <a href="#" class="hover:text-white transition">Home</a>
+        <a href="#learn" class="hover:text-white transition">Teoria</a>
+        <a href="#practice" class="hover:text-white transition">Pratica</a>
+        <a href="https://docs.docker.com" class="hover:text-white transition">Supporto</a>
     </div>
-    <p class="text-gray-400">Creato con ❤️ per studenti curiosi — Docker Playground © 2025</p>
+    <p class="text-sm font-mono tracking-tighter opacity-30">
+        Docker Introduction © 2025-2026 | Creato con ❤️ per studenti curiosi
+    </p>
 </footer>
 
 <script>
-    // Magic button
+    // Magic button - Simulation
     document.getElementById('showMagic').addEventListener('click', function() {
         const output = document.getElementById('magicOutput');
-        output.classList.toggle('hidden');
-        this.textContent = output.classList.contains('hidden') ? '✨ Mostra la Magia Docker!' : '🎉 Nascond Output';
+        output.classList.remove('hidden');
+        this.classList.add('bg-green-600');
+        this.textContent = '🎉 Eseguito con Successo!';
+        this.disabled = true;
+        
+        // Auto-scroll inside terminal for mobile
+        const terminal = output.parentElement;
+        setTimeout(() => {
+            terminal.scrollTo({ top: terminal.scrollHeight, behavior: 'smooth' });
+        }, 100);
     });
 
-    // Quiz
-    document.querySelectorAll('.quiz-option').forEach(option => {
-        option.addEventListener('click', function() {
-            const isCorrect = this.dataset.correct === 'true';
-            const result = document.getElementById('quizResult');
+    // Quiz System
+    const questions = [
+        {
+            q: "Cosa contiene esattamente un Docker Container?",
+            o: ["Solo il codice sorgente della tua applicazione", "Codice, dipendenze, librerie e file di configurazione", "Una copia compressa del sistema operativo Windows"],
+            a: 1,
+            hint: "Docker è completo di tutto!"
+        },
+        {
+            q: "Quale file definisce la 'ricetta' per un'immagine Docker?",
+            o: ["package.json", "docker-compose.yml", "Dockerfile"],
+            a: 2,
+            hint: "È il file che abbiamo appena visto nell'esempio."
+        },
+        {
+            q: "Perché Docker è meglio di una VM tradizionale?",
+            o: ["È molto più leggero e veloce perché condivide il Kernel", "È più colorato e ha un logo più bello", "Può far girare solo programmi scritti in Python"],
+            a: 0,
+            hint: "Le VM simulano l'intero hardware, Docker no!"
+        }
+    ];
 
-            document.querySelectorAll('.quiz-option').forEach(opt => {
-                opt.classList.remove('correct', 'wrong');
-                if (opt.dataset.correct === 'true') {
-                    opt.classList.add('correct');
-                } else if (opt === this && !isCorrect) {
-                    opt.classList.add('wrong');
-                }
-            });
+    let currentQuestion = 0;
+    const qContainer = document.getElementById('quiz-container');
+    const qFinal = document.getElementById('quiz-final');
+    const qText = document.getElementById('quiz-question');
+    const qProgress = document.getElementById('quiz-progress');
+    const qOptions = document.getElementById('quiz-options');
+    const qResult = document.getElementById('quizResult');
+    const btnNext = document.getElementById('nextQuestion');
 
-            result.classList.remove('hidden');
-            if (isCorrect) {
-                result.className = 'mt-6 p-4 rounded-xl text-center font-bold text-xl bg-green-500';
-                result.textContent = '🎉 Esatto! Docker contiene TUTTO il necessario!';
-            } else {
-                result.className = 'mt-6 p-4 rounded-xl text-center font-bold text-xl bg-red-500';
-                result.textContent = '❌ Riprova! Hint: Docker è completo!';
-            }
+    function loadQuestion() {
+        const question = questions[currentQuestion];
+        qProgress.textContent = `Domanda ${currentQuestion + 1} di ${questions.length}`;
+        qText.textContent = question.q;
+        qOptions.innerHTML = '';
+        qResult.classList.add('hidden');
+        btnNext.classList.add('hidden');
+
+        question.o.forEach((opt, index) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-option bg-white/10 p-5 rounded-2xl flex items-center';
+            div.innerHTML = `
+                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4 font-bold">${String.fromCharCode(65 + index)}</span>
+                <span class="text-lg">${opt}</span>
+            `;
+            div.onclick = () => checkAnswer(index, div);
+            qOptions.appendChild(div);
         });
-    });
+    }
 
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
+    function checkAnswer(index, element) {
+        if (qResult.classList.contains('bg-green-500')) return; // Evita doppi click se corretto
+
+        const correct = questions[currentQuestion].a;
+        const options = qOptions.querySelectorAll('.quiz-option');
+        
+        options.forEach(opt => opt.classList.remove('selected', 'correct', 'wrong'));
+        element.classList.add('selected');
+
+        if (index === correct) {
+            element.classList.add('correct');
+            qResult.textContent = "🎉 Bravissimo! Risposta corretta.";
+            qResult.className = 'p-6 rounded-2xl text-center font-bold text-xl mb-6 bg-green-500 animate__animated animate__bounceIn';
+            qResult.classList.remove('hidden');
+            btnNext.classList.remove('hidden');
+        } else {
+            element.classList.add('wrong');
+            qResult.textContent = `❌ Oh no! ${questions[currentQuestion].hint}`;
+            qResult.className = 'p-6 rounded-2xl text-center font-bold text-xl mb-6 bg-red-500 animate__animated animate__shakeX';
+            qResult.classList.remove('hidden');
+        }
+    }
+
+    btnNext.onclick = () => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            qContainer.classList.add('hidden');
+            qFinal.classList.remove('hidden');
+        }
+    };
+
+    loadQuestion();
+
+    // Sticky Nav effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('py-2', 'shadow-md');
+        } else {
+            nav.classList.remove('py-2', 'shadow-md');
+        }
     });
 </script>
 </body>

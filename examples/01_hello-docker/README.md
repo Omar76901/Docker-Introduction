@@ -17,17 +17,21 @@ docker run hello-world
 4. Esegue il container
 5. Il container stampa il messaggio e si ferma
 
-##  Analisi del Primo Container
+##  Pulizia
 
-Vediamo cosa è successo:
+Dopo aver terminato l'esperimento, è buona norma rimuovere il container per non occupare spazio inutilmente:
 
 ```bash
-# Vedere tutti i container (anche quelli fermati)
-docker ps -a
-
-# Vedere le immagini scaricate
-docker images
-
-# Informazioni dettagliate su un container
-docker inspect <container-id>
+# Rimuovere il container (usa l'ID o il nome trovato con ps -a)
+docker rm <container-id>
 ```
+
+##  Tabella Riassuntiva Comandi
+
+| Comando | Descrizione |
+| :--- | :--- |
+| `docker run <image>` | Scarica (se necessario), crea ed esegue un container |
+| `docker ps -a` | Mostra tutti i container (in esecuzione e fermi) |
+| `docker images` | Elenca tutte le immagini scaricate localmente |
+| `docker inspect <id>` | Mostra dettagli tecnici approfonditi sul container |
+| `docker rm <id>` | Rimuove definitivamente un container fermo |

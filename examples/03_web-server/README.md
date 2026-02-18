@@ -180,6 +180,10 @@ code {
 
 ```bash
 # Avviare Apache con volume e port mapping
+# NOTA per Windows: 
+# - PowerShell: usa ${PWD} 
+# - CMD: usa %cd%
+
 docker run -d \
   --name apache-server \
   -p 8080:80 \
@@ -191,9 +195,21 @@ docker run -d \
 
 - `-d`: Esecuzione in background (detached)
 - `--name apache-server`: Nome del container
-- `-p 8080:80`: Mappa la porta 8080 del host alla porta 80 del container
+- `-p 8080:80`: Mappa le porte (Porta Host : Porta Container)
+  - `8080`: La porta sul tuo computer (Host)
+  - `80`: La porta interna al container (Default di Apache)
 - `-v $(pwd)/html:/usr/local/apache2/htdocs/`: Monta la cartella locale nel container
 - `httpd:2.4`: Immagine Apache HTTP Server
+
+##  Tabella Riassuntiva Comandi
+
+| Comando | Descrizione |
+| :--- | :--- |
+| `-p <host>:<container>` | Collega una porta locale a una del container |
+| `-v <host-path>:<cont-path>` | Condivide una cartella locale col container |
+| `docker logs <nome>` | Mostra i log del server web |
+| `docker top <nome>` | Mostra i processi in esecuzione nel container |
+| `docker stats <nome>` | Mostra l'uso di CPU, RAM e Rete in tempo reale |
 
 ##  Testiamo il Sito
 

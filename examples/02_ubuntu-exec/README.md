@@ -47,24 +47,34 @@ ping -c 3 google.com
 Verificare il file system
 ls -la /
 
-Uscire dalla shell del container
+Uscire dalla shell del container (o premi Ctrl+D)
 exit
 ```
+
+##  Tabella Riassuntiva Comandi
+
+| Comando | Descrizione |
+| :--- | :--- |
+| `docker run -d --name <nome> <immagine>` | Avvia un container in background (detached) |
+| `docker exec -it <nome> <comando>` | Esegue un comando interattivo in un container attivo |
+| `docker stop <nome>` | Ferma un container in esecuzione |
+| `docker start <nome>` | Fa ripartire un container fermo |
+| `docker rm -f <nome>` | Ferma e rimuove forzatamente un container |
 
 ##  Eseguire Comandi Singoli
 
 Non è necessario entrare in una shell interattiva. Possiamo anche eseguire comandi singoli:
 ```bash
-Controllare l'utente corrente nel container
+#Controllare l'utente corrente nel container
 docker exec ubuntu-container whoami
 
-Verificare la directory corrente
+#Verificare la directory corrente
 docker exec ubuntu-container pwd
 
-Creare un file
+#Creare un file
 docker exec ubuntu-container touch /tmp/test-file.txt
 
-Verificare che il file sia stato creato
+#Verificare che il file sia stato creato
 docker exec ubuntu-container ls -la /tmp
 ```
 

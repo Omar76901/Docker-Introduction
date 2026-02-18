@@ -1,113 +1,84 @@
-# Corso Docker - Introduzione Pratica
+# 🐳 Docker Introduction: Da Zero a Eroe 🚀
 
-Benvenuti al corso introduttivo di Docker! Questo corso è strutturato per fornire una comprensione progressiva di Docker attraverso esempi pratici e progetti reali.
-
-##  Obiettivi del Corso
-
-- Comprendere cos'è Docker e perché è utile
-- Imparare i concetti base attraverso esempi pratici
-- Acquisire esperienza con container, volumi e networking
-- Divertirsi con progetti creativi come un server Minecraft!
-
-##  Struttura del Corso
-
-Il corso è organizzato in livelli progressivi di complessità:
-
-### [Livello 0: Introduzione Teorica](introduction/README.md)
-- Cos'è Docker?
-- Vantaggi e casi d'uso
-- Architettura base
-- Installazione e primo avvio
-
-### [Livello 1: Primo Container](examples/01_hello-docker/README.md)
-- Docker Hello World
-- Comandi base
-- Ciclo di vita di un container
-- Docker images vs containers
-
-### [Livello 2: Ubuntu e comando Exec](examples/02_ubuntu-exec/README.md)
-- Creazione di un container Ubuntu
-- Comandi di base di linux
-- Come "entrare" in un container
-- Comandi di base di Docker
-
-### [Livello 3: Container con File e Porte](examples/03_web-server/README.md)
-- Creazione di un server Apache
-- Mapping delle porte
-- Condivisione di file con l'host
-- Dockerfile personalizzato
-
-### [Livello 4: Persistenza dei Dati](examples/04_postgres-volume/README.md)
-- Database PostgreSQL con Docker
-- Volumi Docker
-- Persistenza dei dati
-- Backup e restore
-
-### [Livello extra: Progetto Divertente](bonus/01_minecraft-server/README.md)
-- Server Minecraft con Docker
-- Configurazioni avanzate
-- Gestione della memoria
-- Port forwarding per multiplayer
-
-##  Come Iniziare
-
-1. **Prerequisiti**: Assicurati di avere Docker installato sul tuo sistema
-2. **Verifica installazione**: `docker --version`
-3. **Inizia dal Livello 0**: Leggi la teoria di base
-4. **Procedi gradualmente**: Completa ogni livello prima di passare al successivo
-5. **Sperimenta**: Non aver paura di modificare gli esempi!
-
-##  Struttura del Repository
-
-```
-Docker-Introduction/ 
-├── slides/ # Materiale teorico 
-├── examples/ # Esempi pratici per livelli 
-│    ├── 01_hello-docker/ # Primo container 
-│    ├── 02_web-server/ # Apache server 
-│    └── 03_postgres-volume/ # PostgreSQL    
-├── bonus/ # Progetti extra  
-│    └── 01_minecraft-server/ 
-└── README.md # Questo file
-```
-
-##  Suggerimenti per l'Apprendimento
-
-- **Pratica sempre**: Esegui tutti gli esempi sul tuo computer
-- **Sperimenta**: Modifica i parametri per vedere cosa succede
-- **Documenta**: Prendi appunti sui comandi che usi più spesso
-- **Chiedi aiuto**: Se qualcosa non funziona, controlla i log con `docker logs`
-
-##  Comandi Docker Essenziali
-
-Questi comandi ti serviranno durante tutto il corso:
-
-```bash
-# Vedere tutti i container
-docker ps -a
-
-# Vedere tutte le immagini
-docker images
-
-# Fermare un container
-docker stop <container-name>
-
-# Rimuovere un container
-docker rm <container-name>
-
-# Vedere i log di un container
-docker logs <container-name>
-```
-
-## Supporto
-
-Se hai domande o problemi:
-
-- Controlla il README del livello specifico
-- Verifica i log del container
-- Consulta la documentazione ufficiale di Docker
-- Chiedi aiuto al docente!
+Benvenuti nel corso pratico di Docker! Questo repository è progettato per guidarti passo dopo passo nel mondo della containerizzazione, trasformando concetti complessi in esperimenti pratici e divertenti.
 
 ---
 
-Buon divertimento con Docker !
+## 🎯 Obiettivi del Percorso
+
+Il corso è strutturato per farti acquisire competenze reali attraverso il "fare":
+- ✅ **Padronanza della CLI**: Impara i comandi fondamentali per gestire container e immagini.
+- 🌐 **Networking & Orchestrazione**: Crea stack complesse dove i servizi comunicano tra loro.
+- 💾 **Persistenza & Volumi**: Gestisci i dati in modo professionale e sicuro.
+- ⚡ **Ottimizzazione**: Costruisci immagini ultra-leggere e sicure per la produzione.
+
+---
+
+## 🗺️ Mappa del Corso (Livelli Progressivi)
+
+| Livello | Argomento | Cosa Imparerai? | Link |
+| :--- | :--- | :--- | :--- |
+| **0** | 📘 **Teoria & Setup** | Architettura, installazione e concetti base. | [Vai ➔](introduction/README.md) |
+| **1** | 👋 **Hello World** | Il tuo primo container e il ciclo di vita base. | [Vai ➔](examples/01_hello-docker/README.md) |
+| **2** | 🐚 **Ubuntu & Bash** | Interazione diretta con la shell di un container. | [Vai ➔](examples/02_ubuntu-exec/README.md) |
+| **3** | 🌐 **Web Server** | Mapping porte, volumi e condivisione file host-guest. | [Vai ➔](examples/03_web-server/README.md) |
+| **4** | 🐘 **Databases** | Persistenza dati con PostgreSQL e init scripts. | [Vai ➔](examples/04_postgres-volume/README.md) |
+| **5** | 🔌 **Networking** | Stack Flask + Postgres in una rete dedicata. | [Vai ➔](examples/05_multi-container-app/README.md) |
+| **6** | 🏗️ **Multi-stage** | Ottimizzazione estrema delle immagini (Go + Alpine). | [Vai ➔](examples/06_multi-stage-build/README.md) |
+| **7** | 🔐 **Security & Env** | Gestione sicura dei segreti e variabili d'ambiente. | [Vai ➔](examples/07_env-variables/README.md) |
+| **Extra**| 🎮 **Minecraft** | Un server Minecraft completo gestito con Docker. | [Vai ➔](bonus/01_minecraft-server/README.md) |
+
+---
+
+## 📂 Organizzazione del Repository
+
+```text
+Docker-Introduction/
+├── 📘 introduction/          # Teoria e sito interattivo
+├── 🛠️ examples/              # Core del corso (01-07)
+│   ├── 01_hello-docker/      # Primo approccio
+│   ├── ...                   # Livelli intermedi
+│   └── 07_env-variables/     # Setup avanzato
+├── 🎁 bonus/                 # Progetti extra creativi
+└── 📜 README.md              # La tua bussola (questo file)
+```
+
+---
+
+## 🚀 Guida Rapida alla Sopravvivenza
+
+Sei pronto? Ecco i comandi "salvavita" che userai più spesso:
+
+### 🔍 Monitoraggio
+```bash
+docker ps              # Cosa sta girando ora?
+docker images          # Quali immagini ho scaricato?
+docker stats           # Quante risorse sto consumando?
+```
+
+### 🧹 Pulizia (Falla spesso!)
+```bash
+docker stop <name>     # Ferma un container
+docker rm <name>       # Rimuovi un container (libera RAM)
+docker system prune -a # PULIZIA TOTALE (Rimuove tutto ciò che non è usato)
+```
+
+---
+
+## 💡 Suggerimenti per l'Apprendimento
+
+1.  **Sperimenta**: Non limitarti a copiare i comandi. Cambia le porte, rinomina i container, rompi le cose (tanto sono container!).
+2.  **Usa i Log**: Se qualcosa non va, `docker logs <container>` è il tuo migliore amico.
+3.  **Leggi i README**: Ogni livello ha una guida dettagliata con "Esperimenti Pratici" consigliati.
+
+---
+
+## 🤝 Supporto & Risorse
+
+- 📖 [Documentazione Ufficiale Docker](https://docs.docker.com/)
+- 🐳 [Docker Hub](https://hub.docker.com/) (Il "Play Store" delle immagini)
+- 🎓 **Chiedi aiuto**: Non esitare a contattare il docente se rimani bloccato!
+
+---
+
+**Buon divertimento con Docker!** 🐳🚀

@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Servizio Database (Postgres)
+  db:
+    image: postgres:17-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    # In questo esempio non esponiamo la porta 5432 all'host
+    # perché vogliamo che solo l'app possa comunicare con il DB
+
+  # Servizio Applicazione (Flask)
+  app:
+    build: ./app
+    container_name: flask-app
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_NAME: scuola
+      DB_USER: postgres
+      DB_PASS: postgres
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:

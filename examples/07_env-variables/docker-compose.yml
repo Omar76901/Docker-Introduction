@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: db-env-example
+    # Usiamo il file .env per caricare le variabili
+    env_file:
+      - .env
+    environment:
+      # Mappiamo le variabili del file .env a quelle richieste dall'immagine
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+
+# Nota: In questo esempio, se non crei il file .env, 
+# Docker Compose userà dei valori vuoti o darà errore.
