@@ -158,3 +158,20 @@ docker volume inspect 04_postgres-volume_postgres_data
 - Crea relazioni tra tabelle (foreign keys)
 - Connetti un'applicazione al database
 - Esplora pgAdmin per un'interfaccia grafica
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+I dati del tuo DB sono al sicuro? Dimostralo!
+1. Esegui la query `SELECT * FROM studenti;` all'interno del container Postgres.
+2. Fai uno screenshot (o copia l'output) della tabella con i dati presenti.
+
+> **Badge Sbloccato**: [Data Keeper](https://img.shields.io/badge/Data-Keeper-blueviolet?style=for-the-badge&logo=postgresql)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 3: Web Server](../03_web-server/README.md) | [🏠 Home](../../README.md) | [Livello 5: Networking ➔](../05_multi-container-app/README.md) |
+| :--- | :---: | ---: |

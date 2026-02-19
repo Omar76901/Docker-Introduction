@@ -35,3 +35,21 @@ docker rm <container-id>
 | `docker images` | Elenca tutte le immagini scaricate localmente |
 | `docker inspect <id>` | Mostra dettagli tecnici approfonditi sul container |
 | `docker rm <id>` | Rimuove definitivamente un container fermo |
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Hai avviato il tuo primo container? Ottimo!
+1. Esegui `docker ps -a`.
+2. Dovresti vedere il container `hello-world` con lo stato `Exited`.
+3. Fai uno screenshot per dimostrare che il container è stato eseguito correttamente.
+
+> **Badge Sbloccato**: [Hello Container](https://img.shields.io/badge/Hello-Container-success?style=for-the-badge&logo=docker)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 0: Teoria](../../introduction/README.md) | [🏠 Home](../../README.md) | [Livello 2: Ubuntu ➔](../02_ubuntu-exec/README.md) |
+| :--- | :---: | ---: |

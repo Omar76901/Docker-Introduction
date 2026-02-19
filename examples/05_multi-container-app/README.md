@@ -95,3 +95,21 @@ Immagina di voler aggiungere un secondo container per l'app. Docker gestirebbe i
 
 ## 🎯 Prossimo Passo
 Ora che sai come far comunicare i container, nel prossimo livello vedremo come ottimizzare le immagini per renderle minuscole e veloci!
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+I container si parlano?
+1. Controlla i log con `docker logs flask-app`.
+2. Trova la riga che conferma la connessione al database Postgres.
+3. Fai uno screenshot del terminale.
+
+> **Badge Sbloccato**: [Net Architect](https://img.shields.io/badge/Net-Architect-red?style=for-the-badge&logo=flask)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 4: Database](../04_postgres-volume/README.md) | [🏠 Home](../../README.md) | [Livello 6: Multi-stage ➔](../06_multi-stage-build/README.md) |
+| :--- | :---: | ---: |

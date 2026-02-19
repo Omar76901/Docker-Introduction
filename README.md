@@ -28,6 +28,7 @@ Il corso è strutturato per farti acquisire competenze reali attraverso il "fare
 | **7** | 🔐 **Security & Env** | Gestione sicura dei segreti e variabili d'ambiente. | [Vai ➔](examples/07_env-variables/README.md) |
 | **8** | 🪄 **Docker Init** | Generazione automatica di configurazioni Docker. | [Vai ➔](examples/08_docker-init/README.md) |
 | **Extra**| 🎮 **Minecraft** | Un server Minecraft completo gestito con Docker. | [Vai ➔](bonus/01_minecraft-server/README.md) |
+| **Badge** | 🏅 **Sblocca Badge** | Guadagna badge completando i vari livelli! | [Vai ➔](BADGES.md) |
 
 ---
 

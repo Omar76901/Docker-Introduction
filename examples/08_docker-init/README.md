@@ -53,3 +53,20 @@ Prova a creare una cartella con un file `main.go` (Go) o un `package.json` (Node
 
 ---
 **Congratulazioni!** Hai scoperto uno degli strumenti più moderni e potenti della Docker CLI. 🐳🚀
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Hai usato la magia?
+1. Esegui `ls` (o `dir` su Windows) nella cartella dopo aver usato `docker init`.
+2. Fai uno screenshot che mostri i file generati (`Dockerfile`, `compose.yaml`, `.dockerignore`).
+
+> **Badge Sbloccato**: [Auto Pilot](https://img.shields.io/badge/Auto-Pilot-informational?style=for-the-badge)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 7: Security & Env](../07_env-variables/README.md) | [🏠 Home](../../README.md) | [🏅 Sblocca Badge ➔](../../BADGES.md) |
+| :--- | :---: | ---: |

@@ -137,8 +137,7 @@ docker build -t intro-docker-site . docker rm -f intro-docker-site docker run -d
 
 Modifica `docker_compose_intro.yml`:
 ```yaml 
-ports:
-"3000:80" # Usa la porta 3000 invece di 8080
+ports: "3000:80" # Usa la porta 3000 invece di 8080
 ```
 
 ## 🧪 Esperimenti da Provare
@@ -146,12 +145,13 @@ ports:
 ### 1. Modifica in Tempo Reale (Development)
 
 Per vedere le modifiche senza rebuild:
-```bash docker run -d
---name intro-docker-dev
--p 8080:80
--v $(pwd)/site:/usr/share/nginx/html
-nginx:alpine
-``` 
+```bash
+docker run -d \
+  --name intro-docker-dev \
+  -p 8080:80 \
+  -v $(pwd)/site:/usr/share/nginx/html \
+  nginx:alpine
+```
 
 Ora puoi modificare `site/index.html` e ricaricare il browser!
 
@@ -159,8 +159,10 @@ Ora puoi modificare `site/index.html` e ricaricare il browser!
 
 Aggiungi un database o API al `docker-compose.yml`:
 ```yaml 
-services: intro-docker-site: # ... configurazione esistente ...
-api: image: node:alpine # ... altra configurazione ...
+services: 
+  intro-docker-site: # ... configurazione esistente ...
+api: 
+  image: node:alpine # ... altra configurazione ...
 ```
 
 ### 3. Monitoraggio
@@ -216,6 +218,23 @@ docker-compose -f docker_compose_intro.yml up -d
 - 🐋 [Docker Hub](https://hub.docker.com/)
 - 💬 [Docker Community](https://www.docker.com/community/)
 - 🎥 [Docker YouTube Channel](https://www.youtube.com/user/dockerrun)
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Per ottenere il badge **Docker Explorer**, devi dimostrare che Docker è installato correttamente.
+1. Esegui `docker version` nel tuo terminale.
+2. Salva lo screenshot dell'output (deve mostrare sia il Client che il Server attivo).
+
+> **Badge Sbloccato**: [Docker Explorer](https://img.shields.io/badge/Docker-Explorer-blue?style=for-the-badge&logo=docker)
+
+---
+
+## 🗺️ Navigazione
+| [🏠 Home](../../README.md) | [Livello 1: Hello World ➔](../examples/01_hello-docker/README.md) |
+| :--- | :--- |
 
 **Creato con ❤️ per imparare Docker divertendosi!** 🐳
 Hai domande? Apri una issue o contribuisci al progetto!

@@ -224,3 +224,21 @@ docker run -d \
 2. Cambia il titolo o aggiungi del contenuto
 3. Ricarica la pagina nel browser
 4. **Magia!** Le modifiche sono visibili subito!
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Dimostra di aver configurato correttamente il Web Server e i volumi.
+1. Fai una modifica al file `html/index.html` (es. aggiungi il tuo nome).
+2. Apri il browser su `http://localhost:8080`.
+3. Fai uno screenshot della pagina web che mostra la tua modifica.
+
+> **Badge Sbloccato**: [Port Mapper](https://img.shields.io/badge/Port-Mapper-orange?style=for-the-badge&logo=nginx)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 2: Ubuntu](../02_ubuntu-exec/README.md) | [🏠 Home](../../README.md) | [Livello 4: Database ➔](../04_postgres-volume/README.md) |
+| :--- | :---: | ---: |

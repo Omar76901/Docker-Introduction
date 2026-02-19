@@ -89,3 +89,20 @@ Cerca il compilatore `go`. Non lo troverai! L'ambiente è pulito e contiene solo
 
 ---
 **Prossimo Passo**: Ora che le tue immagini sono leggere, impariamo a gestire le configurazioni sensibili in modo sicuro con le variabili d'ambiente!
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Quanto è diventata piccola la tua immagine?
+1. Esegui `docker images go-app-optimized`.
+2. Fai uno screenshot del terminale che mostra la colonna `SIZE`.
+
+> **Badge Sbloccato**: [Optimization Ninja](https://img.shields.io/badge/Optimization-Ninja-lightgrey?style=for-the-badge&logo=go)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 5: Networking](../05_multi-container-app/README.md) | [🏠 Home](../../README.md) | [Livello 7: Env & Security ➔](../07_env-variables/README.md) |
+| :--- | :---: | ---: |

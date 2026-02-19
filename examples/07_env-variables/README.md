@@ -83,3 +83,21 @@ Dovresti vedere la porta che hai definito nel file `.env`.
 
 ---
 **Congratulazioni!** Hai completato i livelli fondamentali di Docker. Ora sei pronto per affrontare progetti complessi del mondo reale! 🐳
+
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Configurazione sicura? Dimostralo!
+1. Cambia la porta `DB_PORT` nel file `.env` a `5434`.
+2. Esegui `docker-compose up -d`.
+3. Fai uno screenshot dell'output di `docker ps` che mostra il DB in ascolto sulla nuova porta.
+
+> **Badge Sbloccato**: [Security Guard](https://img.shields.io/badge/Security-Guard-critical?style=for-the-badge)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 6: Multi-stage](../06_multi-stage-build/README.md) | [🏠 Home](../../README.md) | [Livello 8: Docker Init ➔](../08_docker-init/README.md) |
+| :--- | :---: | ---: |

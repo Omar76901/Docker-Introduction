@@ -90,3 +90,21 @@ Ricorda che qualsiasi modifica all'interno del container viene persa quando il c
 - Verifica di configurazioni e file
 - Ispezione dei log interni
 
+---
+
+---
+
+## 🏁 Missione Finale (Sblocca Badge)
+Dimostra di saper interagire con il sistema operativo del container.
+1. Entra nel container Ubuntu.
+2. Esegui `cat /etc/os-release`.
+3. Copia l'output (o fai uno screenshot) che mostra la versione di Ubuntu in esecuzione.
+
+> **Badge Sbloccato**: [Shell Master](https://img.shields.io/badge/Shell-Master-yellow?style=for-the-badge&logo=gnubash)
+
+---
+
+## 🗺️ Navigazione
+| [⬅️ Livello 1: Hello World](../01_hello-docker/README.md) | [🏠 Home](../../README.md) | [Livello 3: Web Server ➔](../03_web-server/README.md) |
+| :--- | :---: | ---: |
+
