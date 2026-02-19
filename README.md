@@ -26,6 +26,7 @@ Il corso è strutturato per farti acquisire competenze reali attraverso il "fare
 | **5** | 🔌 **Networking** | Stack Flask + Postgres in una rete dedicata. | [Vai ➔](examples/05_multi-container-app/README.md) |
 | **6** | 🏗️ **Multi-stage** | Ottimizzazione estrema delle immagini (Go + Alpine). | [Vai ➔](examples/06_multi-stage-build/README.md) |
 | **7** | 🔐 **Security & Env** | Gestione sicura dei segreti e variabili d'ambiente. | [Vai ➔](examples/07_env-variables/README.md) |
+| **8** | 🪄 **Docker Init** | Generazione automatica di configurazioni Docker. | [Vai ➔](examples/08_docker-init/README.md) |
 | **Extra**| 🎮 **Minecraft** | Un server Minecraft completo gestito con Docker. | [Vai ➔](bonus/01_minecraft-server/README.md) |
 
 ---
@@ -35,10 +36,10 @@ Il corso è strutturato per farti acquisire competenze reali attraverso il "fare
 ```text
 Docker-Introduction/
 ├── 📘 introduction/          # Teoria e sito interattivo
-├── 🛠️ examples/              # Core del corso (01-07)
+├── 🛠️ examples/              # Core del corso (01-08)
 │   ├── 01_hello-docker/      # Primo approccio
 │   ├── ...                   # Livelli intermedi
-│   └── 07_env-variables/     # Setup avanzato
+│   └── 08_docker-init/       # Automazione moderna
 ├── 🎁 bonus/                 # Progetti extra creativi
 └── 📜 README.md              # La tua bussola (questo file)
 ```

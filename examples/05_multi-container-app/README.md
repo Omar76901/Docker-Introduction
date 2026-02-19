@@ -67,6 +67,10 @@ Nota che nel servizio `db` **non** abbiamo esposto la porta `5432`.
 - Il database **NON** è raggiungibile dal tuo computer host. 
 Questa è una best practice di sicurezza!
 
+### 4. Healthchecks (Auto-guarigione)
+Abbiamo aggiunto un `healthcheck` al database. Questo comando (`pg_isready`) controlla se il database è effettivamente pronto a ricevere connessioni. 
+L'app Flask usa `condition: service_healthy` nel `depends_on`, il che significa che Docker aspetterà che il DB sia "sano" prima di avviare l'applicazione. Niente più errori di connessione all'avvio!
+
 ### 3. Build Automatizzata
 Invece di usare un'immagine già pronta, abbiamo usato `build: ./app`. Docker crea l'immagine personalizzata per noi ogni volta che la stack viene avviata (se non esiste già).
 
