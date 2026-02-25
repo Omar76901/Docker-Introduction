@@ -3,6 +3,7 @@ version: '3.8'
 services:
   intro-docker-site:
     build:
+      context: .
       dockerfile: Dockerfile
     container_name: intro-docker-site
     ports:

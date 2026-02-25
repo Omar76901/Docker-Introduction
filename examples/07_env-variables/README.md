@@ -38,7 +38,7 @@ DB_PORT=5433
 ### 3. Avvia la Stack
 Docker Compose leggerà automaticamente il file `.env` nella stessa cartella.
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ## 🔍 Come funziona?
@@ -70,7 +70,7 @@ Dovresti vedere la porta che hai definito nel file `.env`.
 
 ### Esperimento 2: Cambia al volo
 1.  Modifica la password nel file `.env`.
-2.  Riesegui `docker-compose up -d`.
+2.  Riesegui `docker compose up -d`.
 3.  Docker aggiornerà il container con la nuova configurazione!
 
 ##  Tabella Riassuntiva Comandi
@@ -79,7 +79,7 @@ Dovresti vedere la porta che hai definito nel file `.env`.
 | :--- | :--- |
 | `env_file:` | Indica a Compose di caricare variabili da un file |
 | `${VAR}` | Sintassi per usare una variabile nel file YAML |
-| `docker-compose config` | Mostra il file YAML finale con le variabili sostituite (molto utile per debug!) |
+| `docker compose config` | Mostra il file YAML finale con le variabili sostituite (molto utile per debug!) |
 
 ---
 **Congratulazioni!** Hai completato i livelli fondamentali di Docker. Ora sei pronto per affrontare progetti complessi del mondo reale! 🐳
@@ -91,7 +91,7 @@ Dovresti vedere la porta che hai definito nel file `.env`.
 ## 🏁 Missione Finale (Sblocca Badge)
 Configurazione sicura? Dimostralo!
 1. Cambia la porta `DB_PORT` nel file `.env` a `5434`.
-2. Esegui `docker-compose up -d`.
+2. Esegui `docker compose up -d`.
 3. Fai uno screenshot dell'output di `docker ps` che mostra il DB in ascolto sulla nuova porta.
 
 > **Badge Sbloccato**: [Security Guard](https://img.shields.io/badge/Security-Guard-critical?style=for-the-badge)

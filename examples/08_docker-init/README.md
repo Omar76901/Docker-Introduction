@@ -39,7 +39,7 @@ Docker ti farà alcune domande basate su quello che trova nella cartella. Per qu
 ### 4. Guarda cosa è successo!
 Docker ha creato tutti i file necessari. Ora puoi avviare l'app con:
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 *(Se usi una versione molto recente di Docker, usa `docker compose` senza trattino).*
 

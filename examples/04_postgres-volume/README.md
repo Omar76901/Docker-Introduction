@@ -23,7 +23,7 @@ La struttura del progetto è già pronta:
 ## 🚀 Lanciamo il Database
 ```bash
 #Avviare PostgreSQL con Docker Compose
-docker-compose -f postgres-volume.yml up -d
+docker compose -f postgres-volume.yml up -d
 ``` 
 
 ### Verifica che sia attivo:
@@ -54,13 +54,13 @@ Una volta dentro:
 Usa un client SQL (es. DBeaver, pgAdmin, TablePlus) con queste credenziali:
 - **Host**: localhost
 - **Port**: 5432
-- **Database**: scuola (creato da init.sql)
+- **Database**: scuola (definito in `postgres-volume.yml`)
 - **User**: postgres
 - **Password**: postgres
 
 ### Opzione 3: Da riga di comando dell'host
 ```bash
-Se hai psql installato localmente
+# Se hai psql installato localmente
 psql -h localhost -p 5432 -U postgres -d scuola
 ``` 
 
@@ -75,12 +75,12 @@ psql -h localhost -p 5432 -U postgres -d scuola
 
 2. Ferma e rimuovi il container:
    ```bash
-   docker-compose -f postgres-volume.yml down
+   docker compose -f postgres-volume.yml down
    ```
 
 3. Riavvia il servizio:
    ```bash
-   docker-compose -f postgres-volume.yml up -d
+   docker compose -f postgres-volume.yml up -d
    ```
 
 4. Verifica che i dati siano ancora presenti:
@@ -92,34 +92,34 @@ psql -h localhost -p 5432 -U postgres -d scuola
 
 ### Esperimento 2: Query Complesse
 ```bash
-Contare gli studenti
+# Contare gli studenti
 docker exec -it postgres psql -U postgres -d scuola -c "SELECT COUNT(*) FROM studenti;"
 
-Cercare per cognome
+# Cercare per cognome
 docker exec -it postgres psql -U postgres -d scuola -c "SELECT * FROM studenti WHERE cognome = 'Nespoli';"
 ``` 
 
 ### Esperimento 3: Backup del Database
 ```bash
-Creare un backup
+# Creare un backup
 docker exec postgres pg_dump -U postgres scuola > backup.sql
 
-Ripristinare il backup (su un altro database)
+# Ripristinare il backup (su un altro database)
 docker exec -i postgres psql -U postgres scuola < backup.sql
 ```
 
 ## 🔧 Comandi Utili
 ```bash
 #Fermare il servizio
-docker-compose -f postgres-volume.yml stop
+docker compose -f postgres-volume.yml stop
 #Avviare il servizio
-docker-compose -f postgres-volume.yml start
+docker compose -f postgres-volume.yml start
 #Riavviare il servizio
-docker-compose -f postgres-volume.yml restart
+docker compose -f postgres-volume.yml restart
 #Fermare e rimuovere tutto (ATTENZIONE: mantiene il volume)
-docker-compose -f postgres-volume.yml down
+docker compose -f postgres-volume.yml down
 #Fermare e rimuovere tutto inclusi i volumi (PERDE I DATI!)
-docker-compose -f postgres-volume.yml down -v
+docker compose -f postgres-volume.yml down -v
 #Vedere i volumi
 docker volume ls
 #Ispezionare il volume dei dati
@@ -130,9 +130,9 @@ docker volume inspect 04_postgres-volume_postgres_data
 
 | Comando | Descrizione |
 | :--- | :--- |
-| `docker-compose up -d` | Avvia tutti i servizi definiti nel file yaml |
-| `docker-compose down` | Ferma e rimuove i container della stack |
-| `docker-compose down -v` | Rimuove container E volumi (cancella i dati) |
+| `docker compose up -d` | Avvia tutti i servizi definiti nel file yaml |
+| `docker compose down` | Ferma e rimuove i container della stack |
+| `docker compose down -v` | Rimuove container E volumi (cancella i dati) |
 | `docker exec -it <db> psql` | Entra nella riga di comando del database |
 | `docker volume ls` | Elenca tutti i volumi presenti |
 
@@ -148,7 +148,7 @@ docker volume inspect 04_postgres-volume_postgres_data
 ## ⚠️ Note Importanti
 
 - **Password**: In produzione, NON usare password in chiaro nei file YAML! Usa Docker secrets o variabili d'ambiente.
-- **Volumi**: Il volume `postgres_data` persiste anche dopo `docker-compose down`. Usa `-v` per eliminarlo.
+- **Volumi**: Il volume `postgres_data` persiste anche dopo `docker compose down`. Usa `-v` per eliminarlo.
 - **Porte**: La porta 5432 deve essere libera sul tuo sistema.
 - **Init script**: Lo script `init.sql` viene eseguito SOLO alla prima inizializzazione del database.
 

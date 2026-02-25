@@ -32,22 +32,22 @@ docker exec -it ubuntu-container bash
 ### Cosa puoi fare dentro il container:
 
 ```bash
-Controllare la versione di Ubuntu
+# Controllare la versione di Ubuntu
 cat /etc/os-release
 
-Aggiornare il package manager
+# Aggiornare il package manager
 apt update
 
-Installare software (esempio con ping)
+# Installare software (esempio con ping)
 apt install -y iputils-ping
 
-Provare il ping a Google
+# Provare il ping a Google
 ping -c 3 google.com
 
-Verificare il file system
+# Verificare il file system
 ls -la /
 
-Uscire dalla shell del container (o premi Ctrl+D)
+# Uscire dalla shell del container (o premi Ctrl+D)
 exit
 ```
 

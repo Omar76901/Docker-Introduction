@@ -1,4 +1,4 @@
-# Livello 2: Container con File e Porte
+# Livello 3: Container con File e Porte
 
 **Obiettivo**: Creare un server web Apache che serve file dalla nostra macchina e sia accessibile dal browser.
 
@@ -11,15 +11,10 @@ Un server Apache che:
 
 ##  Preparazione
 
-Crea la struttura di cartelle:
+In questo repo la struttura e i file sono gia' pronti. Vai nella cartella dell'esempio:
 
 ```bash
-# Creare la cartella del progetto
-mkdir docker-apache
-cd docker-apache
-
-# Creare la cartella per i file web
-mkdir html
+cd examples/03_web-server
 ```
 
 ##  Creiamo il Nostro Sito
@@ -144,13 +139,6 @@ body {
     color: white;
 }
 
-.container {
-    background: rgba(255,255,255,0.1);
-    padding: 30px;
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-}
-
 nav {
     text-align: center;
     margin: 20px 0;
@@ -178,16 +166,21 @@ code {
 
 ##  Lanciamo il Server
 
+### Opzione 1: Docker CLI
 ```bash
 # Avviare Apache con volume e port mapping
-# NOTA per Windows: 
-# - PowerShell: usa ${PWD} 
-# - CMD: usa %cd%
-
+# Bash / Git Bash
 docker run -d \
   --name apache-server \
   -p 8080:80 \
-  -v $(pwd)/html:/usr/local/apache2/htdocs/ \
+  -v "$(pwd)/html:/usr/local/apache2/htdocs/" \
+  httpd:2.4
+
+# PowerShell
+docker run -d `
+  --name apache-server `
+  -p 8080:80 `
+  -v "${PWD}/html:/usr/local/apache2/htdocs/" `
   httpd:2.4
 ```
 
@@ -198,18 +191,26 @@ docker run -d \
 - `-p 8080:80`: Mappa le porte (Porta Host : Porta Container)
   - `8080`: La porta sul tuo computer (Host)
   - `80`: La porta interna al container (Default di Apache)
-- `-v $(pwd)/html:/usr/local/apache2/htdocs/`: Monta la cartella locale nel container
+- `-v ...:/usr/local/apache2/htdocs/`: Monta la cartella locale nel container
 - `httpd:2.4`: Immagine Apache HTTP Server
+
+### Opzione 2: Docker Compose
+
+In alternativa puoi usare il file `webServer.yml` gia' presente:
+
+```bash
+docker compose -f webServer.yml up -d
+```
 
 ##  Tabella Riassuntiva Comandi
 
-| Comando | Descrizione |
-| :--- | :--- |
-| `-p <host>:<container>` | Collega una porta locale a una del container |
-| `-v <host-path>:<cont-path>` | Condivide una cartella locale col container |
-| `docker logs <nome>` | Mostra i log del server web |
-| `docker top <nome>` | Mostra i processi in esecuzione nel container |
-| `docker stats <nome>` | Mostra l'uso di CPU, RAM e Rete in tempo reale |
+| Comando                      | Descrizione                                    |
+|:-----------------------------|:-----------------------------------------------|
+| `-p <host>:<container>`      | Collega una porta locale a una del container   |
+| `-v <host-path>:<cont-path>` | Condivide una cartella locale col container    |
+| `docker logs <nome>`         | Mostra i log del server web                    |
+| `docker top <nome>`          | Mostra i processi in esecuzione nel container  |
+| `docker stats <nome>`        | Mostra l'uso di CPU, RAM e Rete in tempo reale |
 
 ##  Testiamo il Sito
 
@@ -241,4 +242,4 @@ Dimostra di aver configurato correttamente il Web Server e i volumi.
 
 ## 🗺️ Navigazione
 | [⬅️ Livello 2: Ubuntu](../02_ubuntu-exec/README.md) | [🏠 Home](../../README.md) | [Livello 4: Database ➔](../04_postgres-volume/README.md) |
-| :--- | :---: | ---: |
+|:----------------------------------------------------|:--------------------------:|---------------------------------------------------------:|

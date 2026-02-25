@@ -32,7 +32,7 @@ cd examples/05_multi-container-app
 
 Avvia tutto con un solo comando:
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ### Cosa succede durante l'avvio?
@@ -81,17 +81,17 @@ Immagina di voler aggiungere un secondo container per l'app. Docker gestirebbe i
 
 ### Esperimento 2: Modifica il Codice
 1.  Modifica il messaggio in `app/main.py`.
-2.  Riavvia con `docker-compose up -d --build`.
+2.  Riavvia con `docker compose up -d --build`.
 3.  Nota come Docker ricostruisce solo l'immagine dell'app e non tocca il DB.
 
 ##  Tabella Riassuntiva Comandi
 
 | Comando | Descrizione |
 | :--- | :--- |
-| `docker-compose up -d --build` | Avvia e forza la ricostruzione delle immagini |
+| `docker compose up -d --build` | Avvia e forza la ricostruzione delle immagini |
 | `docker network ls` | Elenca le reti Docker create |
 | `docker network inspect <nome>` | Mostra i container collegati a una rete |
-| `docker-compose logs -f` | Segue i log di tutti i servizi della stack |
+| `docker compose logs -f` | Segue i log di tutti i servizi della stack |
 
 ## 🎯 Prossimo Passo
 Ora che sai come far comunicare i container, nel prossimo livello vedremo come ottimizzare le immagini per renderle minuscole e veloci!
