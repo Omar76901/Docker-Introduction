@@ -52,7 +52,7 @@ docker compose up -d --build
 Prova a creare una cartella con un file `main.go` (Go) o un `package.json` (Node.js) in un'altra posizione sul tuo PC e lancia `docker init`. Osserva come cambiano i file generati!
 
 ---
-**Congratulazioni!** Hai scoperto uno degli strumenti più moderni e potenti della Docker CLI. 🐳🚀
+**Congratulazioni!** Hai scoperto uno degli strumenti più moderni e potenti della Docker CLI. Ora che sai creare configurazioni velocemente, è il momento di preoccuparsi della **sicurezza**!
 
 ---
 
@@ -68,5 +68,5 @@ Hai usato la magia?
 ---
 
 ## 🗺️ Navigazione
-| [⬅️ Livello 7: Security & Env](../07_env-variables/README.md) | [🏠 Home](../../README.md) | [🏅 Sblocca Badge ➔](../../BADGES.md) |
+| [⬅️ Livello 7: Security & Env](../07_env-variables/README.md) | [🏠 Home](../../README.md) | [Livello 9: Security Scan ➔](../09_security-trivy/README.md) |
 | :--- | :---: | ---: |

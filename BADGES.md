@@ -23,6 +23,8 @@ Per poter aggiungere ufficialmente il badge al tuo profilo, dovrai aver superato
 | **6** | **Optimization Ninja** | ![Optimization Ninja](https://img.shields.io/badge/Optimization-Ninja-lightgrey?style=for-the-badge&logo=go) | Output di `docker images` che mostra la dimensione ridotta dell'immagine. |
 | **7** | **Security Guard** | ![Security Guard](https://img.shields.io/badge/Security-Guard-critical?style=for-the-badge) | Esecuzione riuscita con variabili d'ambiente personalizzate nel file `.env`. |
 | **8** | **Auto Pilot** | ![Auto Pilot](https://img.shields.io/badge/Auto-Pilot-informational?style=for-the-badge) | Presenza dei file generati da `docker init` (`Dockerfile`, `compose.yaml`). |
+| **9** | **Security Officer** | ![Security Officer](https://img.shields.io/badge/Security-Officer-blueviolet?style=for-the-badge&logo=trivy) | Screenshot del risultato di `trivy` con una vulnerabilità CRITICAL. |
+| **10** | **DevOps Hero** | ![DevOps Hero](https://img.shields.io/badge/DevOps-Hero-green?style=for-the-badge&logo=githubactions) | Screenshot del workflow di GitHub Actions completato con successo. |
 | **Bonus** | **Minecraft Admin** | ![Minecraft Admin](https://img.shields.io/badge/Minecraft-Admin-brightgreen?style=for-the-badge&logo=minecraft) | Screenshot del server Minecraft attivo con il tuo nome utente. |
 
 ---
@@ -43,5 +45,5 @@ Copia il codice Markdown qui sotto solo se hai effettivamente completato la prov
 ---
 
 ## 🗺️ Navigazione
-| [⬅️ Livello 8: Docker Init](examples/08_docker-init/README.md) | [🏠 Home](README.md) |
+| [⬅️ Livello 10: GH Actions](examples/10_github-actions/README.md) | [🏠 Home](README.md) |
 | :--- | :--- |

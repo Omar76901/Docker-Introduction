@@ -27,6 +27,8 @@ Il corso è strutturato per farti acquisire competenze reali attraverso il "fare
 | **6** | 🏗️ **Multi-stage** | Ottimizzazione estrema delle immagini (Go + Alpine). | [Vai ➔](examples/06_multi-stage-build/README.md) |
 | **7** | 🔐 **Security & Env** | Gestione sicura dei segreti e variabili d'ambiente. | [Vai ➔](examples/07_env-variables/README.md) |
 | **8** | 🪄 **Docker Init** | Generazione automatica di configurazioni Docker. | [Vai ➔](examples/08_docker-init/README.md) |
+| **9** | 🛡️ **Security Scan** | Scansione vulnerabilità con Trivy. | [Vai ➔](examples/09_security-trivy/README.md) |
+| **10** | 🚀 **GH Actions** | Automazione CI/CD e Build & Scan automatici. | [Vai ➔](examples/10_github-actions/README.md) |
 | **Extra**| 🎮 **Minecraft** | Un server Minecraft completo gestito con Docker. | [Vai ➔](bonus/01_minecraft-server/README.md) |
 | **Badge** | 🏅 **Sblocca Badge** | Guadagna badge completando i vari livelli! | [Vai ➔](BADGES.md) |
 
@@ -37,10 +39,12 @@ Il corso è strutturato per farti acquisire competenze reali attraverso il "fare
 ```text
 Docker-Introduction/
 ├── 📘 introduction/          # Teoria e sito interattivo
-├── 🛠️ examples/              # Core del corso (01-08)
+├── 🛠️ examples/              # Core del corso (01-10)
 │   ├── 01_hello-docker/      # Primo approccio
 │   ├── ...                   # Livelli intermedi
-│   └── 08_docker-init/       # Automazione moderna
+│   ├── 08_docker-init/       # Automazione moderna
+│   ├── 09_security-trivy/    # Sicurezza con Trivy
+│   └── 10_github-actions/    # CI/CD con GitHub Actions
 ├── 🎁 bonus/                 # Progetti extra creativi
 └── 📜 README.md              # La tua bussola (questo file)
 ```
