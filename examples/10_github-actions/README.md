@@ -54,6 +54,53 @@ Poiché GitHub Actions gira sui server di GitHub, per vederlo in funzione dovres
 ## 🧪 Esperimento Pratico
 Prova a modificare la severità in `exit-code: '0'` nel file `.github/workflows/docker-ci.yml`. In questo modo, anche se Trivy trova errori, la pipeline risulterà "verde". *Nota: In produzione, vogliamo che fallisca se ci sono rischi critici!*
 
+## 🌍 Bonus: pubblicare il sito introduttivo con GitHub Actions
+
+Il CI/CD non serve solo a buildare e scansionare immagini: può anche **pubblicare un sito** automaticamente. Questo repository include un secondo workflow, `.github/workflows/deploy-pages.yml`, che pubblica il sito interattivo del Livello 0 (`introduction/site/`) su **GitHub Pages** ad ogni push su `main`/`master` — utile per chi vuole vedere le slide introduttive senza dover clonare il repo e lanciare un container.
+
+```yaml
+name: Deploy Pages
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - "introduction/site/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: introduction/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+**Come funziona:**
+- Si attiva solo quando cambia qualcosa dentro `introduction/site/` (così non rifà il deploy ad ogni commit del corso), oppure manualmente da **Actions → Deploy Pages → Run workflow**
+- `upload-pages-artifact` impacchetta solo la cartella `introduction/site` (non l'intero repo)
+- `deploy-pages` pubblica quel pacchetto sull'URL di GitHub Pages del repository
+
+**Per attivarlo sul tuo repository** (richiede repo pubblica, o GitHub Pro/Team per repo private):
+1. Vai su **Settings → Pages**
+2. In **Build and deployment → Source**, scegli **GitHub Actions** (non "Deploy from a branch")
+3. Fai un push, o lancia il workflow manualmente da **Actions → Deploy Pages**
+4. Dopo qualche secondo l'URL apparirà sia nella tab Pages che nell'output del job (`steps.deployment.outputs.page_url`)
+
 ---
 
 ## 🏁 Missione Finale (Sblocca Badge)

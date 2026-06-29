@@ -87,4 +87,10 @@ docker system prune -a # PULIZIA TOTALE (Rimuove tutto ciò che non è usato)
 
 ---
 
+## 📜 Licenza
+
+Questo corso è distribuito sotto licenza [Creative Commons BY-NC 4.0](LICENSE.md): puoi usarlo, modificarlo e condividerlo liberamente citando l'autore, ma **non puoi venderlo né usarlo a scopo commerciale**.
+
+---
+
 **Buon divertimento con Docker!** 🐳🚀
