@@ -94,6 +94,7 @@
     <div class="hidden md:flex space-x-8 font-semibold text-gray-600">
         <a href="#learn" class="hover:text-blue-600 transition">Cos'è</a>
         <a href="#how-it-works" class="hover:text-blue-600 transition">Come Funziona</a>
+        <a href="#vm-vs-container" class="hover:text-blue-600 transition">VM vs Container</a>
         <a href="#practice" class="hover:text-blue-600 transition">Pratica</a>
         <a href="#quiz" class="hover:text-blue-600 transition">Quiz</a>
     </div>
@@ -195,6 +196,67 @@
                 <h3 class="font-bold text-2xl mb-4 text-pink-400">4. Run</h3>
                 <p class="text-gray-400 leading-relaxed font-light">Lancia il Container! La tua app è ora isolata e pronta per il mondo.</p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- VM vs Container -->
+<section id="vm-vs-container" class="py-24 px-8 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-slate-900">Macchina Virtuale vs Container 🆚</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto font-light">
+                La domanda che si fanno tutti i principianti: "non è la stessa cosa di una VM?" Spoiler: no, e la differenza è enorme.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 mb-16">
+            <!-- VM Stack -->
+            <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8">
+                <h3 class="text-2xl font-bold mb-2 text-slate-900 flex items-center"><span class="mr-3 text-3xl">🖥️</span> Macchine Virtuali</h3>
+                <p class="text-gray-500 mb-6 font-light">Ogni VM simula un computer completo, da zero.</p>
+                <div class="space-y-2">
+                    <div class="bg-slate-300 text-slate-800 font-bold text-center py-3 rounded-xl">App A</div>
+                    <div class="bg-slate-400 text-white font-semibold text-center py-3 rounded-xl">Guest OS completo (es. Ubuntu) — GB di spazio</div>
+                    <div class="bg-slate-300 text-slate-800 font-bold text-center py-3 rounded-xl">App B</div>
+                    <div class="bg-slate-400 text-white font-semibold text-center py-3 rounded-xl">Guest OS completo (es. Windows) — GB di spazio</div>
+                    <div class="bg-orange-400 text-white font-bold text-center py-3 rounded-xl">Hypervisor (es. VMware, VirtualBox)</div>
+                    <div class="bg-slate-700 text-white font-bold text-center py-3 rounded-xl">Host OS</div>
+                    <div class="bg-slate-900 text-white font-bold text-center py-3 rounded-xl">Hardware Fisico</div>
+                </div>
+                <ul class="mt-6 space-y-2 text-gray-600 font-medium">
+                    <li class="flex items-center"><span class="text-red-400 mr-2">✕</span> Ogni VM porta con sé un intero sistema operativo</li>
+                    <li class="flex items-center"><span class="text-red-400 mr-2">✕</span> Boot in minuti, pesa Gigabyte</li>
+                    <li class="flex items-center"><span class="text-red-400 mr-2">✕</span> Isolamento totale, ma molto "pesante" sulle risorse</li>
+                </ul>
+            </div>
+
+            <!-- Container Stack -->
+            <div class="bg-blue-50 rounded-3xl border border-blue-200 p-8">
+                <h3 class="text-2xl font-bold mb-2 text-slate-900 flex items-center"><span class="mr-3 text-3xl">🐳</span> Container Docker</h3>
+                <p class="text-gray-500 mb-6 font-light">Ogni container condivide il kernel del sistema host.</p>
+                <div class="space-y-2">
+                    <div class="bg-blue-300 text-blue-900 font-bold text-center py-3 rounded-xl">App A + dipendenze — MB di spazio</div>
+                    <div class="bg-blue-300 text-blue-900 font-bold text-center py-3 rounded-xl">App B + dipendenze — MB di spazio</div>
+                    <div class="bg-cyan-500 text-white font-bold text-center py-3 rounded-xl">Docker Engine</div>
+                    <div class="bg-slate-700 text-white font-bold text-center py-3 rounded-xl">Host OS (kernel condiviso)</div>
+                    <div class="bg-slate-900 text-white font-bold text-center py-3 rounded-xl">Hardware Fisico</div>
+                </div>
+                <ul class="mt-6 space-y-2 text-gray-600 font-medium">
+                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Nessun OS duplicato: si condivide il kernel dell'host</li>
+                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Avvio in secondi, pesa Megabyte</li>
+                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Isolamento di processo, leggero e veloce da scalare</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-10">
+            <h3 class="text-2xl font-bold mb-4 flex items-center"><span class="mr-3">💡</span> In sintesi</h3>
+            <p class="text-gray-300 leading-relaxed text-lg">
+                Una VM virtualizza l'<strong>hardware</strong>: ogni VM ha il suo sistema operativo completo, per questo è isolata al massimo ma lenta da avviare e pesante da spostare.
+                Un container virtualizza solo il <strong>sistema operativo</strong>: condivide il kernel dell'host e impacchetta solo l'app e le sue dipendenze, per questo è leggero, veloce e perfetto per far girare decine di app sulla stessa macchina senza sprecare risorse.
+                Non sono in competizione: spesso si usano insieme (es. Docker dentro una VM su un server cloud).
+            </p>
         </div>
     </div>
 </section>
@@ -420,6 +482,7 @@
     ];
 
     let currentQuestion = 0;
+    let answeredCorrectly = false;
     const qContainer = document.getElementById('quiz-container');
     const qFinal = document.getElementById('quiz-final');
     const qText = document.getElementById('quiz-question');
@@ -430,10 +493,11 @@
 
     function loadQuestion() {
         const question = questions[currentQuestion];
+        answeredCorrectly = false;
         qProgress.textContent = `Domanda ${currentQuestion + 1} di ${questions.length}`;
         qText.textContent = question.q;
         qOptions.innerHTML = '';
-        qResult.classList.add('hidden');
+        qResult.className = 'hidden p-6 rounded-2xl text-center font-bold text-xl mb-6';
         btnNext.classList.add('hidden');
 
         question.o.forEach((opt, index) => {
@@ -449,7 +513,7 @@
     }
 
     function checkAnswer(index, element) {
-        if (qResult.classList.contains('bg-green-500')) return; // Evita doppi click se corretto
+        if (answeredCorrectly) return; // Evita doppi click dopo aver già risposto correttamente
 
         const correct = questions[currentQuestion].a;
         const options = qOptions.querySelectorAll('.quiz-option');
@@ -458,6 +522,7 @@
         element.classList.add('selected');
 
         if (index === correct) {
+            answeredCorrectly = true;
             element.classList.add('correct');
             qResult.textContent = "🎉 Bravissimo! Risposta corretta.";
             qResult.className = 'p-6 rounded-2xl text-center font-bold text-xl mb-6 bg-green-500 animate__animated animate__bounceIn';

@@ -54,6 +54,8 @@ ports:
 
 Docker sostituirà `${DB_PASS}` con il valore trovato nel file `.env`.
 
+> ⚠️ **Cosa succede se NON crei il file `.env`?** Docker Compose **non dà un errore visibile**: sostituisce semplicemente `${DB_PASS}` con una stringa vuota. Il container parte comunque, ma con `POSTGRES_PASSWORD=""`, una porta vuota in `ports`, ecc. — un bug silenzioso difficile da diagnosticare se non lo sai. Per questo è importante creare sempre il `.env` dal `.env-example` **prima** di lanciare `docker compose up`, e usare `docker compose config` per controllare i valori effettivi prima di avviare la stack.
+
 ## ✅ Best Practices
 1.  **Mai caricare `.env` su Git**: Aggiungilo sempre al tuo file `.gitignore`.
 2.  **Usa `.env-example`**: Serve per far capire agli altri collaboratori quali variabili devono impostare per far funzionare il progetto.

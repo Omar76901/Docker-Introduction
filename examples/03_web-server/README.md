@@ -184,6 +184,8 @@ docker run -d `
   httpd:2.4
 ```
 
+> ⚠️ **Quale comando usare?** Usa il blocco "Bash / Git Bash" solo se hai aperto un terminale Bash o Git Bash. Usa il blocco "PowerShell" solo se hai aperto PowerShell. Mischiarli (es. copiare il comando Bash dentro PowerShell) produce errori legati al path del volume (`-v`), perché `$(pwd)` non esiste in PowerShell e `${PWD}` non esiste in Bash.
+
 ### Parametri Spiegati:
 
 - `-d`: Esecuzione in background (detached)

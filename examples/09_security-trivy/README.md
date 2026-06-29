@@ -25,7 +25,15 @@ Invece di installare Trivy, usiamo il container ufficiale per scansionare la nos
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image vulnerable-app
 ```
 
-> 💡 **Nota su Windows**: Se usi Docker Desktop con WSL2, il comando sopra dovrebbe funzionare. In caso di problemi con il volume del socket, puoi provare a scansionare senza montare il socket (ma dovrai scaricare l'immagine nel container di Trivy).
+> 💡 **Nota su Windows**: in **Git Bash** il comando sopra può fallire perché Git Bash riscrive automaticamente il path `/var/run/docker.sock` come se fosse un path Windows. Se ottieni un errore legato al socket, usa invece **PowerShell** con questa variante (path scritto con doppio slash iniziale per evitare la conversione):
+> ```powershell
+> docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image vulnerable-app
+> ```
+> Se anche questo non funziona (capita con alcune configurazioni di Docker Desktop), in alternativa puoi esportare l'immagine e farla scansionare a Trivy senza montare il socket:
+> ```bash
+> docker save vulnerable-app -o vulnerable-app.tar
+> docker run --rm -v "${PWD}:/work" aquasec/trivy:latest image --input /work/vulnerable-app.tar
+> ```
 
 ### 3. Analizza i risultati
 Vedrai una tabella con diverse categorie di rischio:

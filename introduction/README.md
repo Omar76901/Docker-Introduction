@@ -22,6 +22,41 @@ introduction/
 └── README.md # Questa guida
 ```
 
+## 📦 Non hai Docker installato? Inizia da qui
+
+Se non hai mai sentito parlare di Docker o non lo hai mai installato, niente panico: ti basta installare **Docker Desktop**, un'applicazione gratuita che include sia il motore Docker che Docker Compose.
+
+### Windows
+1. Scarica Docker Desktop da [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
+2. Durante l'installazione, lascia selezionata l'opzione **"Use WSL 2 instead of Hyper-V"** (è il backend consigliato e quello su cui è testato questo corso)
+3. Se è la prima volta che usi WSL2, Windows potrebbe chiederti di riavviare il PC e/o di installare l'aggiornamento del kernel Linux: segui le istruzioni a schermo
+4. Avvia Docker Desktop e aspetta che l'icona della balena nella system tray diventi stabile (non più "in avvio")
+5. Apri un terminale (PowerShell o Git Bash) e verifica che funzioni:
+```bash
+docker --version
+docker compose version
+```
+Se vedi un numero di versione per entrambi, sei pronto.
+
+> ⚠️ **Bash vs PowerShell**: in questo corso troverai a volte due varianti dello stesso comando, una per Bash/Git Bash (con `\` per andare a riga nuova e `$(pwd)`) e una per PowerShell (con il backtick `` ` `` e `${PWD}`). Usa **sempre** la variante corrispondente al terminale che hai aperto: se incolli un comando Bash in PowerShell (o viceversa) otterrai errori di sintassi o di path. Se non sei sicuro, **Git Bash** (incluso in [Git for Windows](https://git-scm.com/download/win)) è l'opzione più semplice perché i comandi Bash del corso funzionano senza modifiche.
+
+### macOS
+1. Scarica Docker Desktop da [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/) (scegli la versione Intel o Apple Silicon in base al tuo Mac)
+2. Installa come una normale app, poi avviala dal launchpad
+3. Verifica con `docker --version` e `docker compose version` nel Terminale
+
+### Linux
+1. Segui la guida ufficiale per la tua distribuzione: [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)
+2. Installa anche il plugin Compose (spesso incluso, altrimenti `sudo apt install docker-compose-plugin` o equivalente)
+3. Aggiungi il tuo utente al gruppo `docker` per evitare di dover usare `sudo` ad ogni comando: `sudo usermod -aG docker $USER` (poi fai logout/login)
+
+### Problemi comuni all'installazione
+- **"Docker Desktop non si avvia" / errore WSL2 (Windows)**: apri PowerShell come amministratore ed esegui `wsl --update`, poi riavvia Docker Desktop
+- **"Cannot connect to the Docker daemon"**: Docker Desktop non è ancora partito del tutto, aspetta qualche secondo e riprova, oppure verifica che l'app sia effettivamente avviata
+- **Serve riavviare il PC dopo l'installazione**: è normale su Windows la prima volta, soprattutto se WSL2 non era già attivo
+
+---
+
 ## 🚀 Metodo 1: Deploy con Docker Compose (CONSIGLIATO)
 
 Il modo più semplice e veloce per deployare il sito!
