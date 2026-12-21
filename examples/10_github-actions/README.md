@@ -70,6 +70,21 @@ Non è un rischio teorico. Il **19 marzo 2026** qualcuno ha rubato le credenzial
 
 Il commento `# v0.36.0` serve a noi umani per capire che versione è. Per non dover aggiornare gli SHA a mano, il file `.github/dependabot.yml` chiede a **Dependabot** di proporre gli aggiornamenti ogni settimana con una Pull Request.
 
+### 🕵️ E se Trivy sbaglia? (falsi positivi)
+Gli scanner non sono perfetti. Nell'immagine del Livello 5 Trivy segnala `setuptools 70.3.0` con la vulnerabilità **CVE-2025-47273**, ma setuptools non è nemmeno installato: è la versione che **pip** dichiara per un pezzetto di codice che si porta dentro (`pkg_resources`), e la parte vulnerabile (`PackageIndex`) lì non c'è.
+
+Cosa **non** fare: abbassare la severità, mettere `exit-code: '0'` o ignorare la CVE ovunque.
+Cosa fare: un'eccezione **precisa, motivata e con scadenza** nel file `.trivyignore.yaml`:
+
+```yaml
+vulnerabilities:
+  - id: CVE-2025-47273
+    purls:
+      - "pkg:pypi/setuptools@70.3.0"  # solo questo pacchetto, solo questa versione
+    statement: "Falso positivo: ..."  # il perché, scritto per chi verrà dopo
+    expired_at: 2027-06-30            # dopo questa data l'eccezione smette di valere
+```
+
 ## 🚀 Come testarlo?
 Poiché GitHub Actions gira sui server di GitHub, per vederlo in funzione dovresti:
 1. Fare il **Push** di questo repository sul tuo account GitHub.
