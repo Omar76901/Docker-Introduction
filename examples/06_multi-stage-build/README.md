@@ -35,20 +35,21 @@ docker images go-app-optimized
 *Dovrebbe essere intorno ai 15-20 MB!*
 
 ### 3. Confronto (Teorico)
-Se avessimo usato solo l'immagine base di Go (`golang:1.21`), l'immagine sarebbe stata di circa **800 MB**. 
+Se avessimo usato solo l'immagine base di Go (`golang:1.27`), l'immagine sarebbe stata di circa **800 MB**. 
 Grazie al Multi-stage build, abbiamo ridotto la dimensione del **98%**!
 
 ## 🔍 Analisi del Dockerfile
 
 ```dockerfile
 # STAGE 1: Compilazione
-FROM golang:1.21-alpine AS builder
+FROM golang:1.27-alpine AS builder
 WORKDIR /app
 COPY app/main.go .
 RUN go build -o myapp main.go
 
 # STAGE 2: Esecuzione
-FROM alpine:latest
+FROM alpine:3.25
+RUN apk upgrade --no-cache
 WORKDIR /root/
 COPY --from=builder /app/myapp .
 CMD ["./myapp"]
@@ -57,6 +58,8 @@ CMD ["./myapp"]
 1.  **`AS builder`**: Diamo un nome alla prima fase.
 2.  **`FROM alpine`**: Iniziamo una nuova fase da zero con un'immagine minuscola (circa 5MB).
 3.  **`COPY --from=builder`**: Questo è il comando magico. Copia un file da una fase precedente a quella attuale.
+4.  **`alpine:3.25` invece di `alpine:latest`**: fissare la versione rende la build ripetibile (oggi e tra sei mesi ottieni la stessa base).
+5.  **`apk upgrade --no-cache`**: installa le patch di sicurezza uscite dopo la pubblicazione dell'immagine base. Senza, Trivy (Livello 9) trova vulnerabilità già risolte.
 
 ## ✅ Vantaggi
 1.  **Velocità**: Immagini più piccole si scaricano e si avviano più velocemente.

@@ -1,6 +1,6 @@
 # FASE 1: Build (Costruzione)
 # Usiamo un'immagine con tutti i tool di compilazione necessari
-FROM golang:1.21-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 
@@ -12,8 +12,12 @@ RUN go build -o myapp main.go
 
 
 # FASE 2: Run (Esecuzione)
-# Usiamo un'immagine minima per far girare il binario
-FROM alpine:latest
+# Usiamo un'immagine minima per far girare il binario.
+# Versione fissata (non "latest") così la build è ripetibile.
+FROM alpine:3.25
+
+# Installa le patch di sicurezza uscite dopo la pubblicazione dell'immagine base
+RUN apk upgrade --no-cache
 
 WORKDIR /root/
 
