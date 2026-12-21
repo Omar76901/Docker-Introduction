@@ -1,2 +1,4 @@
 .idea
 .junie
+# Local editor/agent settings
+.claude/
