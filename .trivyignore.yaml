@@ -1,0 +1,18 @@
+# Eccezioni per Trivy (usate dal job "Security gate" in .github/workflows/docker-ci.yml).
+#
+# Regola: ogni eccezione deve essere PRECISA (solo il pacchetto e la versione
+# interessati), MOTIVATA (perché non è un rischio reale) e con una SCADENZA,
+# così prima o poi qualcuno la ricontrolla invece di dimenticarla.
+
+vulnerabilities:
+  - id: CVE-2025-47273
+    purls:
+      # Non è un setuptools installato: è la versione che pip dichiara nel suo
+      # pip/_vendor/vendor.txt per il pkg_resources che si porta dentro.
+      - "pkg:pypi/setuptools@70.3.0"
+    statement: >-
+      Falso positivo. La vulnerabilità è in setuptools PackageIndex.download
+      (setuptools/package_index.py). pip vendorizza solo pkg_resources da
+      setuptools 70.3.0 e package_index non è presente nella wheel di pip.
+      Nessun setuptools è installato nell'immagine del Livello 5 (python:3.13-slim).
+    expired_at: 2027-06-30

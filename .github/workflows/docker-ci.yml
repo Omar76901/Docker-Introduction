@@ -5,23 +5,89 @@ on:
     branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
+  workflow_dispatch:
+
+# Il token del workflow può solo leggere il codice.
+permissions:
+  contents: read
+
+# Le action sono fissate allo SHA del commit (non al tag): un tag si può
+# spostare, uno SHA no. Vedi "Perché lo SHA e non @master" nel Livello 10.
+# Dependabot (.github/dependabot.yml) le aggiorna ogni settimana.
 
 jobs:
-  build-and-scan:
+  # ── 1. Demo didattica (Livello 9) ─────────────────────────────────────
+  # L'immagine usa apposta python:3.4-slim per far vedere cosa trova Trivy.
+  # Il report finisce nel riepilogo della run, ma il job NON fallisce:
+  # le vulnerabilità qui sono volute.
+  demo-scan:
+    name: Demo scan (Livello 9, volutamente vulnerabile)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build Docker image
-        run: docker build -t my-app:${{ github.sha }} ./examples/09_security-trivy
+        run: docker build -t vulnerable-app:${{ github.sha }} ./examples/09_security-trivy
 
-      - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
+      - name: Run Trivy (report only)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: 'my-app:${{ github.sha }}'
+          image-ref: 'vulnerable-app:${{ github.sha }}'
           format: 'table'
-          exit-code: '1'
+          output: 'trivy-demo.txt'
+          exit-code: '0' # solo report: la demo deve mostrare le vulnerabilità, non bloccare la CI
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
+
+      - name: Publish report in the run summary
+        if: always()
+        run: |
+          {
+            echo "## Trivy: immagine volutamente vulnerabile (Livello 9)"
+            echo
+            echo "Queste vulnerabilità sono **intenzionali**: servono per l'esercizio del Livello 9."
+            echo
+            echo '```'
+            cat trivy-demo.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ── 2. Security gate sulle immagini "buone" del corso ─────────────────
+  # Qui il controllo è vero: se un'immagine ha vulnerabilità CRITICAL/HIGH
+  # già risolvibili, la pipeline fallisce.
+  security-gate:
+    name: Security gate (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: intro-site
+            context: ./introduction
+          - name: multi-container-app
+            context: ./examples/05_multi-container-app/app
+          - name: multi-stage-build
+            context: ./examples/06_multi-stage-build
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build -t ${{ matrix.name }}:${{ github.sha }} ${{ matrix.context }}
+
+      - name: Run Trivy (fail on CRITICAL/HIGH)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: '${{ matrix.name }}:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1' # fallisce se trova vulnerabilità gravi già risolvibili
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+          trivyignores: '.trivyignore.yaml' # eccezioni motivate e con scadenza
