@@ -43,10 +43,13 @@ docker exec -it postgres psql -U postgres -d scuola
 ``` 
 
 Una volta dentro:
-```sql 
--- Vedere le tabelle \dt
--- Query sui dati SELECT * FROM studenti;
--- Uscire \q
+```sql
+-- Vedere le tabelle
+\dt
+-- Query sui dati
+SELECT * FROM studenti;
+-- Uscire
+\q
 ```
 
 ### Opzione 2: Da client esterno
@@ -104,9 +107,11 @@ docker exec -it postgres psql -U postgres -d scuola -c "SELECT * FROM studenti W
 # Creare un backup
 docker exec postgres pg_dump -U postgres scuola > backup.sql
 
-# Ripristinare il backup (su un altro database)
-docker exec -i postgres psql -U postgres scuola < backup.sql
+# Ripristinare il backup su un altro database (vuoto)
+docker exec postgres createdb -U postgres scuola_copia
+docker exec -i postgres psql -U postgres scuola_copia < backup.sql
 ```
+> ⚠️ Su Windows usa **Git Bash** per questo esperimento: PowerShell non supporta `<`.
 
 ## 🔧 Comandi Utili
 ```bash
@@ -123,7 +128,7 @@ docker compose -f postgres-volume.yml down -v
 #Vedere i volumi
 docker volume ls
 #Ispezionare il volume dei dati
-docker volume inspect 04_postgres-volume_postgres_data
+docker volume inspect 04_postgres-volume_postgres-data
 ``` 
 
 ##  Tabella Riassuntiva Comandi
@@ -148,7 +153,7 @@ docker volume inspect 04_postgres-volume_postgres_data
 ## ⚠️ Note Importanti
 
 - **Password**: In produzione, NON usare password in chiaro nei file YAML! Usa Docker secrets o variabili d'ambiente.
-- **Volumi**: Il volume `postgres_data` persiste anche dopo `docker compose down`. Usa `-v` per eliminarlo.
+- **Volumi**: Il volume `postgres-data` persiste anche dopo `docker compose down`. Usa `-v` per eliminarlo.
 - **Porte**: La porta 5432 deve essere libera sul tuo sistema.
 - **Init script**: Lo script `init.sql` viene eseguito SOLO alla prima inizializzazione del database.
 

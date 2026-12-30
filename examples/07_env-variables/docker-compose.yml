@@ -15,5 +15,5 @@ services:
     ports:
       - "${DB_PORT}:5432"
 
-# Nota: In questo esempio, se non crei il file .env, 
-# Docker Compose userà dei valori vuoti o darà errore.
+# Nota: se non crei il file .env, Docker Compose si ferma con l'errore
+# "env file .env not found".

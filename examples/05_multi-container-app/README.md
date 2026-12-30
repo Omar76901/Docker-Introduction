@@ -44,7 +44,7 @@ docker compose up -d
 ## 🔍 Verifica il funzionamento
 
 ### 1. Controlla i log
-Poiché l'app deve aspettare che il database sia pronto, potresti vedere dei tentativi di connessione falliti nei log iniziali. È normale!
+L'app si collega al database solo quando apri `/studenti` (punto 2): lascia aperti i log e guarda comparire la riga `Connessione al database ... riuscita!`. Per uscire dai log premi `Ctrl+C`.
 ```bash
 docker logs -f flask-app
 ```
@@ -67,11 +67,11 @@ Nota che nel servizio `db` **non** abbiamo esposto la porta `5432`.
 - Il database **NON** è raggiungibile dal tuo computer host. 
 Questa è una best practice di sicurezza!
 
-### 4. Healthchecks (Auto-guarigione)
+### 3. Healthchecks (Auto-guarigione)
 Abbiamo aggiunto un `healthcheck` al database. Questo comando (`pg_isready`) controlla se il database è effettivamente pronto a ricevere connessioni. 
 L'app Flask usa `condition: service_healthy` nel `depends_on`, il che significa che Docker aspetterà che il DB sia "sano" prima di avviare l'applicazione. Niente più errori di connessione all'avvio!
 
-### 3. Build Automatizzata
+### 4. Build Automatizzata
 Invece di usare un'immagine già pronta, abbiamo usato `build: ./app`. Docker crea l'immagine personalizzata per noi ogni volta che la stack viene avviata (se non esiste già).
 
 ## 🧪 Esperimenti Pratici
@@ -102,9 +102,10 @@ Ora che sai come far comunicare i container, nel prossimo livello vedremo come o
 
 ## 🏁 Missione Finale (Sblocca Badge)
 I container si parlano?
-1. Controlla i log con `docker logs flask-app`.
+1. Apri [http://localhost:5000/studenti](http://localhost:5000/studenti), poi controlla i log con `docker logs flask-app`.
 2. Trova la riga che conferma la connessione al database Postgres.
 3. Fai uno screenshot del terminale.
+4. Quando hai finito, spegni tutto con `docker compose down`: il Livello 8 usa la stessa porta 5000.
 
 > **Badge Sbloccato**: [Net Architect](https://img.shields.io/badge/Net-Architect-red?style=for-the-badge&logo=flask)
 

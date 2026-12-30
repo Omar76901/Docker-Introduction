@@ -11,6 +11,8 @@
 
 È il modo più veloce per "dockerizzare" un progetto esistente seguendo le best practices.
 
+> ⚠️ `docker init` è incluso in **Docker Desktop**. Se su Linux hai installato solo Docker Engine, il comando non esiste: per questo livello serve Docker Desktop.
+
 ## 🚀 Proviamolo subito!
 
 In questa cartella abbiamo un semplicissimo progetto **Python** basato su **Flask**. 
@@ -41,7 +43,7 @@ Docker ha creato tutti i file necessari. Ora puoi avviare l'app con:
 ```bash
 docker compose up -d --build
 ```
-*(Se usi una versione molto recente di Docker, usa `docker compose` senza trattino).*
+*(Se la porta 5000 è occupata, spegni prima la stack del Livello 5 con `docker compose down` nella sua cartella).*
 
 ## 🔍 Perché è utile?
 1. **Velocità**: Non devi scrivere i file da zero.

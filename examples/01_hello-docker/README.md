@@ -19,7 +19,7 @@ docker run hello-world
 
 ##  Pulizia
 
-Dopo aver terminato l'esperimento, è buona norma rimuovere il container per non occupare spazio inutilmente:
+Dopo aver terminato l'esperimento, è buona norma rimuovere il container per non occupare spazio inutilmente (fallo **dopo** la Missione Finale: lì il container ti serve ancora):
 
 ```bash
 # Rimuovere il container (usa l'ID o il nome trovato con ps -a)
