@@ -21,9 +21,11 @@ def get_db_connection():
                 user=DB_USER,
                 password=DB_PASS
             )
+            # flush=True: senza, Python tiene il testo in memoria e "docker logs" non lo mostra
+            print(f"Connessione al database {DB_NAME} su {DB_HOST} riuscita!", flush=True)
             return conn
         except Exception as e:
-            print(f"Tentativo {i+1} fallito. Il database non è ancora pronto. Riprovo in 2 secondi...")
+            print(f"Tentativo {i+1} fallito. Il database non è ancora pronto. Riprovo in 2 secondi...", flush=True)
             time.sleep(2)
     return None
 

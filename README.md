@@ -65,7 +65,7 @@ docker stats           # Quante risorse sto consumando?
 ### 🧹 Pulizia (Falla spesso!)
 ```bash
 docker stop <name>     # Ferma un container
-docker rm <name>       # Rimuovi un container (libera RAM)
+docker rm <name>       # Rimuovi un container (libera spazio su disco)
 docker system prune -a # PULIZIA TOTALE (Rimuove tutto ciò che non è usato)
 ```
 

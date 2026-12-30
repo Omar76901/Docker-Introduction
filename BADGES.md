@@ -4,7 +4,7 @@ Benvenuti nel sistema di gamification del corso! Per rendere il percorso "Da Zer
 
 ## 🚀 Come Funziona?
 
-Ogni volta che completi un esercizio e superi la "Missione Flash" (se presente) o rispondi correttamente ai quiz del sito interattivo, puoi reclamare il tuo badge. Puoi usarli nel tuo profilo GitHub, nel tuo curriculum o condividerli sui social!
+Ogni volta che completi un esercizio e superi la "Missione Finale" o rispondi correttamente ai quiz del sito interattivo, puoi reclamare il tuo badge. Puoi usarli nel tuo profilo GitHub, nel tuo curriculum o condividerli sui social!
 
 ---
 

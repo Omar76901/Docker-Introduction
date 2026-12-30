@@ -166,6 +166,8 @@ code {
 
 ##  Lanciamo il Server
 
+> ⚠️ **La porta 8080 deve essere libera.** Se il sito del Livello 0 è ancora acceso, rimuovilo prima: `docker rm -f intro-docker-site intro-docker-dev`. Altrimenti otterrai l'errore `port is already allocated`.
+
 ### Opzione 1: Docker CLI
 ```bash
 # Avviare Apache con volume e port mapping
@@ -184,7 +186,7 @@ docker run -d `
   httpd:2.4
 ```
 
-> ⚠️ **Quale comando usare?** Usa il blocco "Bash / Git Bash" solo se hai aperto un terminale Bash o Git Bash. Usa il blocco "PowerShell" solo se hai aperto PowerShell. Mischiarli (es. copiare il comando Bash dentro PowerShell) produce errori legati al path del volume (`-v`), perché `$(pwd)` non esiste in PowerShell e `${PWD}` non esiste in Bash.
+> ⚠️ **Quale comando usare?** Usa il blocco "Bash / Git Bash" solo se hai aperto un terminale Bash o Git Bash. Usa il blocco "PowerShell" solo se hai aperto PowerShell. Mischiarli (es. copiare il comando Bash dentro PowerShell) produce errori perché per andare a capo Bash usa `\` e PowerShell usa il backtick `` ` ``: con il simbolo sbagliato il comando viene spezzato a metà.
 
 ### Parametri Spiegati:
 
@@ -198,9 +200,10 @@ docker run -d `
 
 ### Opzione 2: Docker Compose
 
-In alternativa puoi usare il file `webServer.yml` gia' presente:
+In alternativa puoi usare il file `webServer.yml` gia' presente (se hai già provato l'Opzione 1, rimuovi prima quel container, perché il nome è lo stesso):
 
 ```bash
+docker rm -f apache-server
 docker compose -f webServer.yml up -d
 ```
 

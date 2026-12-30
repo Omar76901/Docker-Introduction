@@ -102,6 +102,8 @@ docker compose -f docker_compose_intro.yml up -d --build
 
 Per chi vuole capire i comandi Docker sottostanti!
 
+> ⚠️ Se hai già avviato il sito con il Metodo 1, prima fermalo con `docker compose -f docker_compose_intro.yml down`: i due metodi usano lo stesso nome (`intro-docker-site`) e la stessa porta (8080).
+
 ### Passo 1: Costruisci l'Immagine
 ```bash
 # Naviga nella cartella introduction
@@ -189,8 +191,9 @@ ports:
 
 ### 1. Modifica in Tempo Reale (Development)
 
-Per vedere le modifiche senza rebuild:
+Per vedere le modifiche senza rebuild (prima libera la porta 8080 rimuovendo il sito già avviato):
 ```bash
+docker rm -f intro-docker-site
 docker run -d \
   --name intro-docker-dev \
   -p 8080:80 \
@@ -202,12 +205,12 @@ Ora puoi modificare `site/index.html` e ricaricare il browser!
 
 ### 2. Multi-Container Setup
 
-Aggiungi un database o API al `docker-compose.yml`:
-```yaml 
-services: 
+Aggiungi un database o API al `docker_compose_intro.yml`. Attento ai rientri: `api` va **dentro** `services`, allineato a `intro-docker-site`:
+```yaml
+services:
   intro-docker-site: # ... configurazione esistente ...
-api: 
-  image: node:alpine # ... altra configurazione ...
+  api:
+    image: node:alpine # ... altra configurazione ...
 ```
 
 ### 3. Monitoraggio
@@ -222,24 +225,25 @@ docker run -d \
   portainer/portainer-ce
 ```
 
-```
 Accedi su: http://localhost:9000
 
-📊 Cosa Hai Imparato
-✅ Dockerfile: Come creare immagini Docker personalizzate
-✅ Docker Compose: Orchestrare container con facilità
-✅ Port Mapping: Esporre servizi al mondo esterno
-✅ Build & Deploy: Processo completo di rilascio
-✅ Best Practices: Utilizzo di immagini Alpine, restart policies
+## 📊 Cosa Hai Imparato
 
-🎓 Prossimi Passi
-Esplora il sito su http://localhost:8080
-Leggi i contenuti interattivi
-Completa il quiz
-Prova gli altri esempi nella cartella examples/
-Sperimenta con il tuo progetto!
+- ✅ Dockerfile: Come creare immagini Docker personalizzate
+- ✅ Docker Compose: Orchestrare container con facilità
+- ✅ Port Mapping: Esporre servizi al mondo esterno
+- ✅ Build & Deploy: Processo completo di rilascio
+- ✅ Best Practices: Utilizzo di immagini Alpine, restart policies
 
-🆘 Troubleshooting
+## 🎓 Prossimi Passi
+
+- Esplora il sito su http://localhost:8080
+- Leggi i contenuti interattivi
+- Completa il quiz
+- Prova gli altri esempi nella cartella `examples/`
+- Sperimenta con il tuo progetto!
+
+## 🆘 Troubleshooting
 
 Porta già in uso?
 ```bash

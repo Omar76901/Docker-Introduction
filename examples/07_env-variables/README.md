@@ -54,7 +54,7 @@ ports:
 
 Docker sostituirà `${DB_PASS}` con il valore trovato nel file `.env`.
 
-> ⚠️ **Cosa succede se NON crei il file `.env`?** Docker Compose **non dà un errore visibile**: sostituisce semplicemente `${DB_PASS}` con una stringa vuota. Il container parte comunque, ma con `POSTGRES_PASSWORD=""`, una porta vuota in `ports`, ecc. — un bug silenzioso difficile da diagnosticare se non lo sai. Per questo è importante creare sempre il `.env` dal `.env-example` **prima** di lanciare `docker compose up`, e usare `docker compose config` per controllare i valori effettivi prima di avviare la stack.
+> ⚠️ **Cosa succede se NON crei il file `.env`?** In questo esempio Compose si ferma con l'errore `env file .../.env not found`, perché il file è richiesto da `env_file`. Attento però: se il `.env` esiste ma **manca una variabile**, Compose mostra solo un avviso (`variable is not set. Defaulting to a blank string`) e usa un valore vuoto. Prima di avviare la stack controlla i valori effettivi con `docker compose config`.
 
 ## ✅ Best Practices
 1.  **Mai caricare `.env` su Git**: Aggiungilo sempre al tuo file `.gitignore`.
@@ -71,9 +71,11 @@ docker ps
 Dovresti vedere la porta che hai definito nel file `.env`.
 
 ### Esperimento 2: Cambia al volo
-1.  Modifica la password nel file `.env`.
+1.  Modifica la porta `DB_PORT` nel file `.env`.
 2.  Riesegui `docker compose up -d`.
-3.  Docker aggiornerà il container con la nuova configurazione!
+3.  Docker ricreerà il container con la nuova configurazione!
+
+> ⚠️ **Con la password non basta**: Postgres legge `POSTGRES_PASSWORD` solo la prima volta, quando crea il database. Per ripartire con una password nuova devi cancellare anche i dati: `docker compose down -v` e poi `docker compose up -d`.
 
 ##  Tabella Riassuntiva Comandi
 

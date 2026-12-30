@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:17-alpine
@@ -15,5 +13,5 @@ services:
     ports:
       - "${DB_PORT}:5432"
 
-# Nota: In questo esempio, se non crei il file .env, 
-# Docker Compose userà dei valori vuoti o darà errore.
+# Nota: se non crei il file .env, Docker Compose si ferma con l'errore
+# "env file .env not found".
