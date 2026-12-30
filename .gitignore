@@ -2,3 +2,7 @@
 .junie
 # Local editor/agent settings
 .claude/
+# Password e configurazioni locali (Livello 7): nel repo va solo .env-example
+.env
+# Cache di Python
+__pycache__/
