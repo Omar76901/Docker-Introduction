@@ -98,7 +98,7 @@
         <a href="#practice" class="hover:text-blue-600 transition">Pratica</a>
         <a href="#quiz" class="hover:text-blue-600 transition">Quiz</a>
     </div>
-    <a href="https://github.com/omar-nespoli/Docker-Introduction" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold hover:bg-blue-700 transition">GitHub</a>
+    <a href="https://github.com/Omar76901/Docker-Introduction" class="bg-blue-600 text-white px-5 py-2 rounded-full font-bold hover:bg-blue-700 transition">GitHub</a>
 </nav>
 
 <!-- Hero Section -->
@@ -361,7 +361,7 @@
                     </div>
                 </div>
                 
-                <div id="quizResult" class="hidden p-6 rounded-2xl text-center font-bold text-xl mb-6"></div>
+                <div id="quizResult" role="status" class="hidden p-6 rounded-2xl text-center font-bold text-xl mb-6"></div>
                 
                 <button id="nextQuestion" class="hidden w-full bg-white text-blue-800 font-extrabold py-4 rounded-2xl hover:bg-blue-50 transition transform active:scale-95 shadow-lg">
                     Prossima Domanda ➔
@@ -501,14 +501,15 @@
         btnNext.classList.add('hidden');
 
         question.o.forEach((opt, index) => {
-            const div = document.createElement('div');
-            div.className = 'quiz-option bg-white/10 p-5 rounded-2xl flex items-center';
-            div.innerHTML = `
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option w-full text-left bg-white/10 p-5 rounded-2xl flex items-center';
+            btn.innerHTML = `
                 <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4 font-bold">${String.fromCharCode(65 + index)}</span>
                 <span class="text-lg">${opt}</span>
             `;
-            div.onclick = () => checkAnswer(index, div);
-            qOptions.appendChild(div);
+            btn.onclick = () => checkAnswer(index, btn);
+            qOptions.appendChild(btn);
         });
     }
 
